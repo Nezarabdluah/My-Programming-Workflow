@@ -1,4 +1,4 @@
-# Task Classification — AOS v8.0.0-rc.1
+# Task Classification — AOS v8.1.0
 
 Classify every task before implementation:
 `[Mode: 🟢 Simple | 🟡 Medium | 🔴 Sensitive]`
@@ -69,3 +69,7 @@ Do not silently downgrade during execution.
 ## File Count
 File count alone never determines classification.
 Many low-risk files can remain 🟢/🟡; one authorization or schema file can be 🔴.
+
+## Stop Rule
+
+If the same approach fails 2–3 times consecutively, the agent must stop. Summarize what was attempted, what was learned, and change strategy or escalate. Endless trial-and-error loops waste context and risk compounding errors.

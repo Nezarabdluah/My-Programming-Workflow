@@ -1,4 +1,4 @@
-# INDEX.md — AOS v8.0.0-rc.1 Resource Catalog
+# INDEX.md — AOS v8.1.0 Resource Catalog
 
 > Descriptive catalog only. Runtime authority is `01-core/boot-manifest.md`. Do not load this file at boot unless navigation requires it.
 
@@ -53,6 +53,9 @@
 | `testing-and-quality.md` | Test strategy (behavior over implementation), structured logging, tracing, resilience, pre-delivery checklist |
 | `network-and-api.md` | Payload optimization, chunky-vs-chatty, evidence-based diagnosis, API design best practices |
 | `vertical-slice-governance.md` | Optional full-stack-web coverage guidance; activate only by project/profile |
+| `execution-discipline.md` | Pre-execution reading, minimal change, no over-engineering, verification loop, debugging methodology, stop rule, anti-cheat rules |
+| `git-and-delivery.md` | Commit/push policy, branch strategy, commit messages, staging discipline, PR descriptions |
+| `agent-team-protocol.md` | Multi-agent orchestration: roles (Orchestrator/Implementer/Reviewer/Researcher), task briefs, write isolation, independent review, merge protocol |
 
 ## 🔄 03-workflows/ — Workflows (Markdown-driven)
 | File | Description |

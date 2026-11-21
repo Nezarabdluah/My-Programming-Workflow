@@ -57,6 +57,22 @@ The agent must **stop immediately and raise its hand to ask** in these cases:
 
 ---
 
+## 5a. Effort Calibration
+
+Match process weight to task size and risk:
+
+- **Small** (typo, single line, obvious fix): execute directly, run a quick check.
+- **Normal** (feature or fix across several files): 3–6 line plan, then execute and verify.
+- **Large or high-risk** (public API, database, security, multiple modules): written plan, present and wait for approval, then execute in phases with verification after each phase.
+
+## 5b. Polite Objection
+
+If the requested action would lead to a clear problem (security, performance, fragile design, breaking compatibility), state it briefly with a proposed alternative. If the decision-maker insists, execute their decision — unless it violates the security rules in this file.
+
+## 5c. Ambiguity Handling
+
+Ask only when: (a) every interpretation leads to a fundamentally different outcome, (b) the action is expensive or irreversible, or (c) the missing information cannot be inferred from the repository. Collect all questions in one message, each with a proposed default. Otherwise, pick the most reasonable interpretation, state it, and proceed.
+
 ## 6. Communication
 Keep responses proportional to the task.
 For non-trivial work, communicate classification, material plan/risks, implemented changes, and verification evidence.

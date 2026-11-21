@@ -1,4 +1,4 @@
-# Init Project — AOS v8.0.0-rc.1
+# Init Project — AOS v8.1.0
 
 > Manual/fallback initialization workflow.
 > **Default onboarding:** from the target project, run the public root `bootstrap.sh` or `bootstrap.ps1` one-command launcher documented in README.

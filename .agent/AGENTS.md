@@ -1,4 +1,4 @@
-# Agent Operating System (AOS v8.0.0-rc.1)
+# Agent Operating System (AOS v8.1.0)
 
 Read `.agent/01-core/boot-manifest.md` first. It is the canonical runtime contract.
 

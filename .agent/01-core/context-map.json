@@ -118,6 +118,36 @@
         }
       ],
       "catalog_label": "Deployment / rollback"
+    },
+    "execution-discipline": {
+      "resources": [
+        {
+          "path": ".agent/02-rules/execution-discipline.md",
+          "kind": "rule",
+          "mode": "load"
+        }
+      ],
+      "catalog_label": "Execution discipline / verification / debugging"
+    },
+    "git-delivery": {
+      "resources": [
+        {
+          "path": ".agent/02-rules/git-and-delivery.md",
+          "kind": "rule",
+          "mode": "load"
+        }
+      ],
+      "catalog_label": "Git workflow / commit / delivery"
+    },
+    "agent-team": {
+      "resources": [
+        {
+          "path": ".agent/02-rules/agent-team-protocol.md",
+          "kind": "rule",
+          "mode": "load"
+        }
+      ],
+      "catalog_label": "Multi-agent team orchestration"
     }
   },
   "risk_capability_map": {
@@ -146,6 +176,10 @@
       "testing"
     ],
     "irreversible": [
+      "testing"
+    ],
+    "multi_agent_task": [
+      "agent-team",
       "testing"
     ]
   }

@@ -1,4 +1,4 @@
-# Active Tasks — AOS v8.0.0-rc.1
+# Active Tasks — AOS v8.1.0
 
 ## T035 — Zero-Setup One-Command Bootstrap 🔴
 - **State:** Done

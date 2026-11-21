@@ -1,4 +1,4 @@
-# Project Context — AOS v8.0.0-rc.1
+# Project Context — AOS v8.1.0
 - **Phase:** Zero-Setup Consumer Onboarding
 - **Task:** T035 — Done
 

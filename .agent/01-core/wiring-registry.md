@@ -6,7 +6,7 @@ globs: []
 requires: []
 ---
 
-# Wiring Registry — Capability & Resource Registry (AOS v8.0.0-rc.1)
+# Wiring Registry — Capability & Resource Registry (AOS v8.1.0)
 
 > **How this works**: every capability row below declares its dependencies **by ID** (declarative wiring).
 > Resolution is **lazy** — load a resource only at the moment its capability becomes active.
@@ -43,6 +43,9 @@ Manual fallback only when the executable broker is unavailable:
 | Deployment / rollback | `stage-7-deployment.md` | — | `resilience-constitution.md` | devops: `[OPS-ROLLBACK]` |
 | Post-launch metrics | `stage-8-post-launch.md` | — | `perf-constitution.md` | devops: `[OPS-DORA]` |
 | QA automation | `03-workflows/qa-strategy.md` | — | — | qa: `[QA-DETECTIVE]`, `[QA-E2E-SMOKE]` |
+| Execution discipline / verification / debugging | `02-rules/execution-discipline.md` | — | — | — |
+| Git workflow / commit / delivery | `02-rules/git-and-delivery.md` | — | — | — |
+| Multi-agent team orchestration | `02-rules/agent-team-protocol.md` | — | — | — |
 
 > **Constitution path prefix**: `05-references/books/constitutions/`
 > **Prompts**: `backend-prompts.md`, `frontend-prompts.md`, `debugging-prompts.md` in `05-references/prompts/`

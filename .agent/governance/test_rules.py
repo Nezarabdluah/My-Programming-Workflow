@@ -1,4 +1,4 @@
-"""AOS Governance — Rule Tests (v8.0.0-rc.1)
+"""AOS Governance — Rule Tests (v8.1.0)
 
 GOV-T06: Canonical boot contract links to task rules
 GOV-T07: REF citation validity (project-agnostic source discovery)

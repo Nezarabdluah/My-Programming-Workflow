@@ -1,12 +1,12 @@
 ---
 id: core-token-budget
-description: Supplemental context-budget and selective-loading guidance for AOS v8.
+description: Supplemental context-budget and selective-loading guidance for AOS v8.1.
 alwaysApply: false
 globs: []
 requires: [REF-AI-CONTRACT]
 ---
 
-# Token Budget — AOS v8.0.0-rc.1
+# Token Budget — AOS v8.1.0
 
 > Canonical boot limits live in `01-core/boot-manifest.md` and are enforced by GOV-T11.
 
@@ -52,3 +52,9 @@ These are budgets, not targets.
 5. Summarize durable progress into memory before a tool/session handoff.
 6. When context pressure becomes material, preserve state and reduce loaded context rather than continuing blindly.
 7. Never sacrifice correctness/security merely to hit a token target.
+
+## Long Tasks & Context Management
+- Context is a finite resource; quality degrades as it fills. Focus each session on one task; start a new session for unrelated work.
+- For long or multi-session tasks, maintain a brief progress note in a designated file (e.g. `.agent/progress.md` — not committed to git) containing: objective, completed work, decisions and their reasons, next step, blockers. This lets a new session or a different model continue from where you left off.
+- Use small commits as save points when commit policy allows.
+- Summarize findings from exploration instead of pasting large files. Delegate broad exploration to a sub-agent if available, keeping the main context clean.

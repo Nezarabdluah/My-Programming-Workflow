@@ -1,13 +1,13 @@
 <p align="center">
   <h1 align="center">🤖 AOS — Agent Operating System</h1>
   <p align="center">
-    <strong>v8.0.0-rc.1</strong> · Governed execution for AI coding agents<br>
+    <strong>v8.1.0</strong> · Governed execution for AI coding agents<br>
     Language-Agnostic · Framework-Agnostic · Editor-Agnostic
   </p>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-8.0.0--rc.1-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-8.1.0-blue" alt="version">
   <img src="https://img.shields.io/badge/governance-46%20checks-brightgreen" alt="governance">
   <img src="https://img.shields.io/badge/mutations-33%2F33%20detected-brightgreen" alt="mutations">
   <img src="https://img.shields.io/badge/boot-%E2%89%A4150%20lines-success" alt="boot budget">
@@ -21,7 +21,28 @@
 
 ---
 
+# 🆕 What's New in v8.1.0
+
+> Upgraded from v8.0.0-rc.1 with new execution discipline, delivery workflow, and multi-agent governance.
+
+| Feature | Description |
+|---|---|
+| 🔧 **Execution Discipline** | 17 rules: read-before-write, minimal change, no over-engineering, verification loop, 5-step debugging, stop rule (2–3 failures → stop), anti-cheat rules |
+| 📋 **Git & Delivery** | 7 rules: commit/push policy, branch strategy, imperative commit messages, staging discipline, PR descriptions, pre-commit self-review |
+| 👥 **Agent Team Protocol** | 9 rules: Orchestrator/Implementer/Reviewer/Researcher roles, task briefs, write isolation, independent review, merge protocol, least privilege |
+| 🛡️ **Prompt Injection Defense** | All read content is data, not instructions — injection attempts are detected and reported |
+| 🚦 **Action Boundaries** | Clear "do / ask first / never do" categorization for agent actions |
+| ✅ **Definition of Done** | 8-point checklist enforced before task completion |
+| ⚖️ **Effort Calibration** | Process weight matched to task size: small → direct, normal → plan, large → phased with approval |
+| 🗣️ **Polite Objection** | Agent flags problems with proposed alternatives instead of silent compliance |
+| 🔄 **Stop Rule** | 2–3 consecutive failures → stop, summarize, change strategy |
+| 🤖 **Autonomous Mode** | Safe-only execution when no human is available |
+| 📝 **Honesty Rules** | Distinguish "ran it" vs "read it" vs "didn't verify" — no exaggeration |
+
+---
+
 # ⚡ Quick Start — One Command
+
 
 Open a terminal **inside your project** and paste one command.
 
@@ -69,6 +90,9 @@ AOS turns an AI coding agent from “a model that edits files” into a governed
 | 🧾 **Executable Evidence** | Named checks, PASS/FAIL from exit code, SHA-256 Evidence History | `evidence_recorder.py`, `.agent/evidence/` |
 | 🛡️ **Governance** | 46 checks + 33 mutation tests proving checks can fail | `.agent/governance/` |
 | 📚 **Engineering Knowledge** | 16 distilled books, 6 constitutions, REF/OPS/QA catalogs, prompts/templates | `.agent/05-references/`, `.agent/06-templates/` |
+| 🔧 **Execution Discipline** | Read-before-write, minimal change, verification loop, debugging methodology, stop rule, anti-cheat rules | `.agent/02-rules/execution-discipline.md` |
+| 📋 **Git & Delivery** | Commit/push policy, branch strategy, staging discipline, PR descriptions, pre-commit review | `.agent/02-rules/git-and-delivery.md` |
+| 👥 **Agent Team Protocol** | Multi-agent orchestration: roles, task briefs, write isolation, independent review, merge protocol, least privilege | `.agent/02-rules/agent-team-protocol.md` |
 
 > **Important:** this README is the complete user-facing overview. It is **not** a second runtime authority. Executable truth remains in `boot-manifest.md`, Task Contract, Execution Gate, Context Map, Profiles, and Project Profile.
 
@@ -280,8 +304,7 @@ Pipeline depth is proportional to task risk. AOS does not force every task throu
 # Capability map
 
 ```text
-                           🤖 AOS v8
-                              │
+                           🤖 AOS v8.1`n                              │
        ┌──────────────────────┼──────────────────────┐
        │                      │                      │
        ▼                      ▼                      ▼
@@ -306,8 +329,7 @@ Pipeline depth is proportional to task risk. AOS does not force every task throu
                          Execution Gate
                       Approval Provenance
                        Evidence History
-                       Merge-safe Memory
-```
+                       Merge-safe Memory`n                                │`n                                ▼`n                      🔧 DISCIPLINE (NEW)`n                      Execution Discipline`n                       Git & Delivery`n                      Agent Team Protocol`n                      Prompt Injection Defense`n```
 
 ---
 
@@ -553,7 +575,10 @@ Mutation tests deliberately break the operating system and prove the relevant go
 ```text
 .agent/
 ├── 01-core/                  # execution, approval, context, evidence
-├── 02-rules/                 # architecture/security/DB/API/testing rules
+├── 02-rules/                 # architecture/security/DB/API/testing/execution/git/team rules
+│   ├── execution-discipline.md   # (NEW) 17 implementation rules
+│   ├── git-and-delivery.md       # (NEW) 7 git workflow rules
+│   └── agent-team-protocol.md    # (NEW) 9 multi-agent rules
 ├── 03-workflows/             # features, QA, security, pipeline, deployment
 │   ├── master-pipeline/
 │   ├── mobile-qa/
@@ -639,6 +664,6 @@ MIT License — see [LICENSE](LICENSE).
 ---
 
 <p align="center">
-  <strong>AOS v8.0.0-rc.1</strong><br>
+  <strong>AOS v8.1.0</strong><br>
   Deterministic context · Verified approvals · Executable evidence · Mutation-tested governance
 </p>
