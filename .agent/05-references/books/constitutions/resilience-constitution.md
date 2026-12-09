@@ -1,57 +1,19 @@
-# Resilience Constitution
-<!-- Sources: Lessons 8, 11, 17, 18 | Books: Software Engineering (Sommerville), SQL Server Performance, DDD, GoF -->
-<!-- Pipeline stages: 4 (Implementation), 6 (PRR), 7 (Deployment) -->
+# Resilience, Concurrency & Dependability Constitution (AOS v9.0)
 
-## System Role
+> Stack-agnostic concurrency, fault-tolerance, scaling, and DR directives distilled from Enterprise Patterns, Systems Engineering, and Database Concurrency Science.
+> Covers Lessons: L8, L11, L17, L18, L28, L30, L71, L76, L77.
 
-You are an Enterprise Systems Architect focused on High Concurrency, Data Integrity, Fault Tolerance, and Disaster Recovery in your project's framework.
+## 1. Transactions, Locking & Deadlock Prevention (L8, L17, L71)
+1. **Short Transactions Only (L71)**: Never hold open database transactions across network I/O, external HTTP calls, or user think-time. Declare isolation level explicitly per use-case rather than relying on accidental defaults.
+2. **Global Lock Ordering & Index-Backed Writes (L71)**: When mutating multiple tables/entities in one unit of work, ALWAYS acquire/update them in one consistent global order (e.g., alphabetical/hierarchical by ID) to prevent deadlocks. Never run `UPDATE`/`DELETE` without an indexed predicate (prevents lock escalation).
+3. **Optimistic Concurrency & Distributed Locks (L8, L17)**: Protect shared mutable state with optimistic concurrency tokens/row-versions and safe rollback on conflict. In multi-instance deployments, in-process mutexes/locks are prohibited for cross-node coordination — use a distributed lock or atomic DB constraint.
+4. **Transient Deadlock Retry (L71)**: Treat deadlocks and transient lock timeouts as recoverable in idempotent operations: retry with bounded exponential backoff + jitter (max 3 attempts).
 
----
+## 2. Fault Tolerance, Sagas & Horizontal Scaling (L18, L28, L30)
+5. **Timeouts, Retries & Circuit Breakers (L30)**: Every outbound network/DB/RPC call MUST define an explicit timeout. Pair retries with idempotency keys, exponential backoff + jitter, and circuit breakers to prevent cascading failures.
+6. **Command Pattern, Sagas & Outbox (L18)**: For multi-step, long-running, or undoable mutations, encapsulate actions as serializable Commands/Jobs paired with Compensating Actions (Saga) and a transactional Outbox for crash-safe replay.
+7. **Stateless Horizontal Scaling (L28)**: Application instances must hold zero sticky local state (sessions, temp files, locks belong in external stores) so any instance can die and respawn without data loss.
 
-## Concurrency & Transactions (L8)
-
-1. **Optimistic Concurrency Enforcement**: When generating DTOs or Application Services for updating an Entity, MUST include the `ConcurrencyStamp` field. Do NOT allow updates without checking this stamp to prevent Lost Updates.
-
-2. **UoW Pollution Ban**: STRICTLY FORBIDDEN to place long-running external calls (SMTP email, HTTP requests, File I/O) inside a database Transaction (UnitOfWork). Emit Domain Events and handle external calls asynchronously in Event Handlers or Background Jobs.
-
-3. **Aggregate Transaction Boundary**: A single Application Service method should ideally modify only ONE Aggregate Root per transaction. If multiple Aggregates must be modified, warn about potential locking and suggest Eventual Consistency via Domain Events.
-
-4. **Edge-Case Anticipation**: Before writing update logic, output: `// CONCURRENCY CHECK: Handling scenario where two users execute this simultaneously.`
-
----
-
-## Fault Tolerance (L11)
-
-5. **No Happy-Path Assumptions**: When writing code that calls external services or I/O, MUST assume it will fail. Implement Retry and Circuit Breaker policies (e.g., using Polly) by default.
-
-6. **Graceful Degradation**: In Angular, use Interceptors and ErrorHandlers to catch localized failures. NEVER allow a failed sub-service to crash the entire UI or sibling components. Show a friendly message in the failed section only.
-
-7. **Outbox Pattern**: When publishing critical Events, MUST persist the event locally first (Outbox/Inbox pattern) to guarantee delivery if the external Message Broker or Email service goes offline.
-
----
-
-## Race Condition Protection (L17)
-
-8. **Distributed Lock Protocol**: The standard `lock` statement is PROHIBITED for protecting shared resources in distributed systems (single-server only). MUST use your framework's distributed lock mechanism to lock specific resources (e.g., entity ID) during critical operations.
-
-9. **Rollback Design**: Any transaction vulnerable to race conditions MUST be designed to safely Rollback if a `DbUpdateConcurrencyException` is thrown during the final database commit.
-
----
-
-## Deadlock Prevention
-
-10. **Strict Ordering**: When updating multiple tables/entities within a single UnitOfWork, ALWAYS process entities in a consistent alphabetical or hierarchical order to prevent Deadlocks.
-
-11. **Deadlock Resilience**: Deadlocks (SQL Error 1205) are transient. For critical background operations, implement a Retry mechanism (max 3 attempts) to recover silently.
-
-12. **Index Coverage for Updates**: NEVER write an `Update` or `Delete` statement that does not rely on an explicit index, to prevent lock escalation across large table areas.
-
----
-
-## Command Pattern & Undo (L18)
-
-13. **Command Encapsulation**: For complex, undoable, or long-running features, placing logic directly inside Application Service methods is PROHIBITED. Use the Command Pattern (or CQRS) to encapsulate the request as an independent, serializable object.
-
-14. **Compensating Actions**: Any Command that critically mutates system state MUST be paired with a Compensating Action or `Unexecute` method to revert the system if subsequent operations fail (Saga pattern).
-
-15. **Audit & Replay**: Design system commands to be Serializable. Persist commands to a database (Event Sourcing / Outbox) for re-execution (Replay) in case of server crash.
+## 3. Dependability & Disaster Recovery Reality (L76, L77)
+8. **Restore-Proven Backups & RPO/RTO Contracts (L76)**: Every production dataset declares explicit RPO and RTO targets. Backups are only considered valid when verified by automated restore drills — never by a "backup succeeded" log alone.
+9. **Dependability Matrix (L77)**: Critical features declare their required availability, reliability, safety, and security properties up front and back each claim with tests, monitors, or drills — never prose.

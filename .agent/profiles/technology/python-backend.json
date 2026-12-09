@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "python-backend",
+  "applies_when": ["python", "fastapi", "django", "flask"],
+  "capabilities": ["backend", "api", "database", "testing"],
+  "sensitive_paths": ["alembic", "migrations", "auth", "settings.py", ".github/workflows"],
+  "notes": [
+    "Enforce parameterized queries, strict schema validation (Pydantic/dataclasses), and deterministic pytest suites."
+  ]
+}

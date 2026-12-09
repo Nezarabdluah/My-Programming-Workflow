@@ -1,11 +1,27 @@
 {
-  "version": 1,
+  "version": 2,
+  "budget_lines": {
+    "simple": 180,
+    "medium": 360,
+    "sensitive": 620
+  },
   "capabilities": {
     "architecture": {
+      "priority": 2,
       "resources": [
         {
           "path": ".agent/02-rules/architecture-and-design.md",
           "kind": "rule",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/books/constitutions/arch-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/books/constitutions/ddd-constitution.md",
+          "kind": "constitution",
           "mode": "load"
         },
         {
@@ -20,10 +36,16 @@
       "catalog_label": "Architecture / DDD / modules"
     },
     "database": {
+      "priority": 2,
       "resources": [
         {
           "path": ".agent/02-rules/database-performance.md",
           "kind": "rule",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/books/constitutions/perf-constitution.md",
+          "kind": "constitution",
           "mode": "load"
         },
         {
@@ -33,15 +55,35 @@
           "anchors": [
             "REF-DB-"
           ]
+        },
+        {
+          "path": ".agent/05-references/devops-ops/devops-enterprise-and-production-readiness.md",
+          "kind": "reference",
+          "mode": "grep",
+          "anchors": [
+            "[OPS-DBPERF]",
+            "[OPS-DBPYRAMID]"
+          ]
         }
       ],
       "catalog_label": "Database / queries / performance"
     },
     "security": {
+      "priority": 1,
       "resources": [
         {
           "path": ".agent/02-rules/security-checklist.md",
           "kind": "rule",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/books/constitutions/security-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/03-workflows/security-gate/00-coordinator.md",
+          "kind": "workflow",
           "mode": "load"
         },
         {
@@ -51,11 +93,21 @@
           "anchors": [
             "REF-SEC-"
           ]
+        },
+        {
+          "path": ".agent/05-references/devops-ops/devops-enterprise-and-production-readiness.md",
+          "kind": "reference",
+          "mode": "grep",
+          "anchors": [
+            "[OPS-SECTEST]",
+            "[OPS-OWASP10]"
+          ]
         }
       ],
       "catalog_label": "Security / auth / authorization"
     },
     "testing": {
+      "priority": 2,
       "resources": [
         {
           "path": ".agent/02-rules/testing-and-quality.md",
@@ -63,18 +115,39 @@
           "mode": "load"
         },
         {
+          "path": ".agent/05-references/books/constitutions/testing-qa-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        },
+        {
           "path": ".agent/03-workflows/qa-strategy.md",
           "kind": "workflow",
           "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/qa-testing/qa-testing-strategy-and-automation.md",
+          "kind": "reference",
+          "mode": "grep",
+          "anchors": [
+            "[QA-DETECTIVE]",
+            "[QA-L0-LOGIC]",
+            "[QA-PYRAMID]"
+          ]
         }
       ],
       "catalog_label": "Testing / quality gate"
     },
     "api": {
+      "priority": 2,
       "resources": [
         {
           "path": ".agent/02-rules/network-and-api.md",
           "kind": "rule",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/books/constitutions/integration-constitution.md",
+          "kind": "constitution",
           "mode": "load"
         },
         {
@@ -84,11 +157,142 @@
           "anchors": [
             "REF-NET-"
           ]
+        },
+        {
+          "path": ".agent/05-references/devops-ops/devops-enterprise-and-production-readiness.md",
+          "kind": "reference",
+          "mode": "grep",
+          "anchors": [
+            "[OPS-K6]"
+          ]
         }
       ],
       "catalog_label": "API / network / latency"
     },
+    "resilience": {
+      "priority": 2,
+      "resources": [
+        {
+          "path": ".agent/05-references/books/constitutions/resilience-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/02-rules/testing-and-quality.md",
+          "kind": "rule",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/devops-ops/devops-enterprise-and-production-readiness.md",
+          "kind": "reference",
+          "mode": "grep",
+          "anchors": [
+            "[OPS-SIGNALS]",
+            "[OPS-OBSERVABILITY]"
+          ]
+        }
+      ],
+      "catalog_label": "Resilience / concurrency"
+    },
+    "refactoring": {
+      "priority": 2,
+      "resources": [
+        {
+          "path": ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/books/constitutions/agent-reasoning-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        }
+      ],
+      "catalog_label": "Refactoring / legacy rescue"
+    },
+    "debugging": {
+      "priority": 2,
+      "resources": [
+        {
+          "path": ".agent/03-workflows/debug-common-errors.md",
+          "kind": "workflow",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/books/constitutions/agent-reasoning-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        }
+      ],
+      "catalog_label": "Debugging / root-cause analysis"
+    },
+    "backend": {
+      "priority": 3,
+      "resources": [
+        {
+          "path": ".agent/03-workflows/create-backend-module.md",
+          "kind": "workflow",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/books/constitutions/arch-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        }
+      ],
+      "catalog_label": "Backend module creation"
+    },
+    "frontend": {
+      "priority": 3,
+      "resources": [
+        {
+          "path": ".agent/03-workflows/create-frontend-module.md",
+          "kind": "workflow",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/03-workflows/improve-user-experience.md",
+          "kind": "workflow",
+          "mode": "load"
+        }
+      ],
+      "catalog_label": "Frontend & UX engineering"
+    },
+    "mobile-qa": {
+      "priority": 3,
+      "requires_profile": "mobile-app",
+      "resources": [
+        {
+          "path": ".agent/03-workflows/mobile-qa/00-coordinator.md",
+          "kind": "workflow",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/books/constitutions/testing-qa-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        }
+      ],
+      "catalog_label": "Mobile QA orchestration (profile-gated)"
+    },
+    "requirements-sdd": {
+      "priority": 3,
+      "resources": [
+        {
+          "path": ".agent/03-workflows/requirements-analysis.md",
+          "kind": "workflow",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/books/constitutions/devops-sre-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        }
+      ],
+      "catalog_label": "Requirements & SDD specs"
+    },
     "full-stack-vertical": {
+      "priority": 3,
       "requires_profile": "full-stack-web",
       "resources": [
         {
@@ -100,42 +304,93 @@
       "catalog_label": "Full-stack vertical-slice coverage (when activated)"
     },
     "production-readiness": {
+      "priority": 2,
       "resources": [
         {
           "path": ".agent/03-workflows/production-readiness.md",
           "kind": "workflow",
           "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/books/constitutions/devops-sre-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/books/constitutions/resilience-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/devops-ops/devops-enterprise-and-production-readiness.md",
+          "kind": "reference",
+          "mode": "grep",
+          "anchors": [
+            "[OPS-PRR]",
+            "[OPS-SLO]",
+            "[OPS-SCORECARD]"
+          ]
         }
       ],
       "catalog_label": "Production readiness"
     },
     "deployment": {
+      "priority": 2,
       "resources": [
         {
           "path": ".agent/03-workflows/master-pipeline/stage-7-deployment.md",
           "kind": "workflow",
           "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/books/constitutions/devops-sre-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/05-references/devops-ops/devops-enterprise-and-production-readiness.md",
+          "kind": "reference",
+          "mode": "grep",
+          "anchors": [
+            "[OPS-ROLLBACK]",
+            "[OPS-DORA]"
+          ]
         }
       ],
       "catalog_label": "Deployment / rollback"
+    },
+    "agent-reasoning": {
+      "priority": 3,
+      "resources": [
+        {
+          "path": ".agent/05-references/books/constitutions/agent-reasoning-constitution.md",
+          "kind": "constitution",
+          "mode": "load"
+        }
+      ],
+      "catalog_label": "Agent reasoning / red-team / subagent safety"
     }
   },
   "risk_capability_map": {
     "new_architecture": [
       "architecture",
+      "agent-reasoning",
       "testing"
     ],
     "security_boundary": [
       "security",
+      "agent-reasoning",
       "testing"
     ],
     "data_migration": [
       "database",
+      "resilience",
       "testing"
     ],
     "production_change": [
       "production-readiness",
       "deployment",
+      "resilience",
       "testing"
     ],
     "breaking_external_contract": [
@@ -143,9 +398,12 @@
       "testing"
     ],
     "destructive": [
+      "resilience",
       "testing"
     ],
     "irreversible": [
+      "resilience",
+      "agent-reasoning",
       "testing"
     ]
   }

@@ -6,14 +6,10 @@
 
 ---
 
-## ⚠️ Mandatory Resource Injection (before starting QA) — MUST, gate blocked without it
-0. Read `05-references/books/00-master-index.md` Stage 5 → load every MUST resource listed there
-1. Read `01-core/wiring-registry.md` → find Testing / QA capability rows
-2. Load `05-references/books/constitutions/security-constitution.md` — XSS, input validation
-3. Load `05-references/books/constitutions/perf-constitution.md` — network payload, blind guessing ban
-4. Load `02-rules/testing-and-quality.md` → cite REF-TEST-* contracts as `// [REF-TEST-X]`
-5. Grep `05-references/qa-testing/qa-testing-strategy-and-automation.md` for relevant `[QA-*]` anchors
-6. Cite constitutions as `// [CONST-XXX-N]` and produce a 1-line Resource Utilization Summary before Done
+## 🎯 Context Resolution (Broker-Driven — ADR-007 / ADR-017)
+Activate the `mobile-qa` capability in `.agent/task-contracts/current.json` (requires the `mobile-app` Technology Profile) and run `python .agent/aos.py gate --brief`.
+The Context Broker hydrates only the relevant Testing & QA constitution (`testing-qa-constitution.md`), rules (`02-rules/testing-and-quality.md`), and `[QA-*]` anchors within the task token budget.
+If additional security or performance checks apply (`risk` or `release` mode), add `security` or `api` capabilities to the Task Contract rather than preloading all references manually.
 
 ---
 

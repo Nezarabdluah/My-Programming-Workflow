@@ -1,4 +1,4 @@
-# Agent Operating System (AOS v8.0.0-rc.1)
+# Agent Operating System (AOS v9.0.0)
 
 Read `.agent/01-core/boot-manifest.md` first. It is the canonical runtime contract.
 
@@ -7,13 +7,13 @@ Load only the Boot Manifest plus the memory files listed in its Boot Sequence. D
 
 ## Non-trivial tasks
 1. Maintain `.agent/task-contracts/current.json`.
-2. Run `python .agent/01-core/execution_gate.py`.
+2. Run `python .agent/aos.py gate --brief` (or `python .agent/01-core/execution_gate.py --brief`).
 3. Stop if mode is `HUMAN_REQUIRED`.
-4. For `HUMAN_APPROVED` or `AUTO_EXECUTE`, use only returned broker resources and named verification checks.
+4. For `HUMAN_APPROVED` or `AUTO_EXECUTE`, use only hydrated broker resources and named verification checks.
 
 ## Governance & Evidence
-Before Done, run named checks through `.agent/01-core/evidence_recorder.py`.
-Use `governance_verify` for full governance + mutation verification.
+Before Done, run `python .agent/aos.py diff-check` (`diff_gate.py`) and named checks through `.agent/01-core/evidence_recorder.py`.
+Use `governance_verify` (`python .agent/aos.py verify`) for full governance + mutation verification.
 PASS/FAIL must come from executable evidence.
 
 ## Source protection

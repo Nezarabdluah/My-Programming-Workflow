@@ -6,15 +6,15 @@ globs: []
 requires: []
 ---
 
-# Wiring Registry — Capability & Resource Registry (AOS v8.0.0-rc.1)
+# Wiring Registry — Capability & Resource Registry (AOS v9.0.0)
 
 > **How this works**: every capability row below declares its dependencies **by ID** (declarative wiring).
 > Resolution is **lazy** — load a resource only at the moment its capability becomes active.
 > Direction is **one-way** — consumers know their dependencies; resources never know their consumers (REF-ARCH-DEP applied to the knowledge system itself).
 
-## Resolution procedure (ADR-007 / ADR-008)
+## Resolution procedure (ADR-007 / ADR-008 / ADR-017)
 
-The executable source of truth is `01-core/context-map.json`; this Markdown file documents the capability model for humans. The broker combines explicit Task Contract capabilities with generic risk-derived capabilities from the Context Map and project-specific affected-area rules from `profiles/project.json`.
+The executable source of truth is `01-core/context-map.json`; this Markdown file documents the capability model for humans. The broker (`context_broker.py --hydrate`) combines explicit Task Contract capabilities with generic risk-derived capabilities from the Context Map and project-specific affected-area rules from `profiles/project.json`, enforcing a hard line budget.
 
 Manual fallback only when the executable broker is unavailable:
 1. Identify the capability or capabilities materially affected by the task.
@@ -27,24 +27,31 @@ Manual fallback only when the executable broker is unavailable:
 
 ## Capability → Dependency Map
 
-| Capability (when active) | Rule file (L3) | REF contracts | Constitution (L4-C) | Reference anchors (L4) |
-|--------------------------|----------------|---------------|---------------------|------------------------|
+| Capability (when active) | Rule / Workflow (L3) | REF contracts | Constitution (L4-C) | Reference anchors (L4) |
+|--------------------------|----------------------|---------------|---------------------|------------------------|
 | Architecture / DDD / modules | `02-rules/architecture-and-design.md` | `REF-ARCH-*` | `arch-constitution.md` + `ddd-constitution.md` | books: grep `Aggregate`, `SOLID` |
-| Database / queries / performance | `02-rules/database-performance.md` | `REF-DB-*` | `perf-constitution.md` | devops: `[OPS-DBPERF]` |
-| Security / auth / authorization | `02-rules/security-checklist.md` | `REF-SEC-*` | `security-constitution.md` | devops: `[OPS-SECTEST]`, `[OPS-OWASP10]` |
-| Testing / quality gate | `02-rules/testing-and-quality.md` | `REF-TEST-*` | `security-constitution.md` (audit) + `perf-constitution.md` | qa: `[QA-PYRAMID]`, `[QA-UNIT]` |
-| Observability / logging | `02-rules/testing-and-quality.md` §2 | `REF-OBS-*` | — | devops: `[OPS-OBSERVABILITY]` |
-| Resilience / concurrency | `02-rules/testing-and-quality.md` §3 | `REF-RES-*` | `resilience-constitution.md` | — |
+| Database / queries / performance | `02-rules/database-performance.md` | `REF-DB-*` | `perf-constitution.md` | devops: `[OPS-DBPERF]`, `[OPS-DBPYRAMID]` |
+| Security / auth / authorization | `02-rules/security-checklist.md` + `03-workflows/security-gate/00-coordinator.md` | `REF-SEC-*` | `security-constitution.md` | devops: `[OPS-SECTEST]`, `[OPS-OWASP10]` |
+| Testing / quality gate | `02-rules/testing-and-quality.md` + `03-workflows/qa-strategy.md` | `REF-TEST-*` | `testing-qa-constitution.md` | qa: `[QA-DETECTIVE]`, `[QA-L0-LOGIC]`, `[QA-PYRAMID]` |
+| Observability / logging | `02-rules/testing-and-quality.md` §2 | `REF-OBS-*` | `devops-sre-constitution.md` | devops: `[OPS-OBSERVABILITY]`, `[OPS-SIGNALS]` |
+| Resilience / concurrency | `02-rules/testing-and-quality.md` §3 | `REF-RES-*` | `resilience-constitution.md` | devops: `[OPS-SIGNALS]`, `[OPS-OBSERVABILITY]` |
 | API / network / latency | `02-rules/network-and-api.md` | `REF-NET-*` | `integration-constitution.md` | devops: `[OPS-K6]` |
-| Context budget / sessions | `01-core/token-budget.md` | `REF-AI-*` | — | — |
+| Refactoring / legacy rescue | — | — | `refactoring-legacy-constitution.md` + `agent-reasoning-constitution.md` | books: Fowler + Feathers |
+| Debugging / root-cause analysis | `03-workflows/debug-common-errors.md` | — | `agent-reasoning-constitution.md` | — |
+| Backend module creation | `03-workflows/create-backend-module.md` | — | `arch-constitution.md` | — |
+| Frontend & UX engineering | `03-workflows/create-frontend-module.md` + `03-workflows/improve-user-experience.md` | — | — | — |
+| Mobile QA orchestration (profile-gated) | `03-workflows/mobile-qa/00-coordinator.md` | — | `testing-qa-constitution.md` | — |
+| Requirements & SDD specs | `03-workflows/requirements-analysis.md` | — | `devops-sre-constitution.md` | — |
+| Context budget / sessions | `01-core/token-budget.md` | `REF-AI-*` | `agent-reasoning-constitution.md` | — |
 | Affected-area completeness | project/profile-defined evidence | — | — | — |
 | Full-stack vertical-slice coverage (when activated) | `02-rules/vertical-slice-governance.md` | — | — | — |
-| Production readiness | `03-workflows/production-readiness.md` | — | `resilience-constitution.md` | devops: `[OPS-PRR]`, `[OPS-SCORECARD]` |
-| Deployment / rollback | `stage-7-deployment.md` | — | `resilience-constitution.md` | devops: `[OPS-ROLLBACK]` |
+| Production readiness | `03-workflows/production-readiness.md` | — | `devops-sre-constitution.md` + `resilience-constitution.md` | devops: `[OPS-PRR]`, `[OPS-SLO]`, `[OPS-SCORECARD]` |
+| Deployment / rollback | `03-workflows/master-pipeline/stage-7-deployment.md` | — | `devops-sre-constitution.md` | devops: `[OPS-ROLLBACK]`, `[OPS-DORA]` |
 | Post-launch metrics | `stage-8-post-launch.md` | — | `perf-constitution.md` | devops: `[OPS-DORA]` |
-| QA automation | `03-workflows/qa-strategy.md` | — | — | qa: `[QA-DETECTIVE]`, `[QA-E2E-SMOKE]` |
+| Agent reasoning / red-team / subagent safety | — | — | `agent-reasoning-constitution.md` | books: Pragmatic + Prompt/Red-Team |
+| QA automation | `03-workflows/qa-strategy.md` | — | `testing-qa-constitution.md` | qa: `[QA-DETECTIVE]`, `[QA-E2E-SMOKE]` |
 
-> **Constitution path prefix**: `05-references/books/constitutions/`
+> **Constitution path prefix**: `05-references/books/constitutions/` (10 constitutions covering 114/114 lessons via `books/knowledge-traceability.json`)
 > **Prompts**: `backend-prompts.md`, `frontend-prompts.md`, `debugging-prompts.md` in `05-references/prompts/`
 > **Templates**: `06-templates/` contains optional starting points. Validate each template against the project stack/profile before use.
 

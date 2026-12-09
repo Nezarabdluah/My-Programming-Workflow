@@ -1,4 +1,4 @@
-"""AOS Governance — Mutation Tests (v8.0.0-rc.1)
+"""AOS Governance — Mutation Tests (v9.0.0)
 
 Proves that governance checks actually FAIL when violations are introduced.
 A check that never fails is a rubber-stamp — mutation tests prevent that.
@@ -6,6 +6,7 @@ A check that never fails is a rubber-stamp — mutation tests prevent that.
 Usage:
   python test_mutations.py
 """
+import json
 import sys
 import shutil
 import tempfile
@@ -820,8 +821,120 @@ def mut_t11_boot_too_large():
     return run_mutation("T11-BOOT-TOO-LARGE", setup, test_gov_t11_boot_context_budget)
 
 
+def mut_t47_drop_lesson_from_traceability():
+    """Mutate: remove L114 from knowledge-traceability.json and verify GOV-T47 catches it."""
+    from test_v9_harness import test_gov_t47_knowledge_traceability_complete
+    path = Path(".agent/05-references/books/knowledge-traceability.json")
+
+    def setup():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["lessons"].pop("L114", None)
+        backup = _backup_and_write(path, json.dumps(data, indent=2) + "\n")
+        return [(path, backup)]
+
+    return run_mutation("T47-DROP-LESSON-TRACEABILITY", setup, test_gov_t47_knowledge_traceability_complete)
+
+
+def mut_t48_disable_hydration_budget_cap():
+    """Mutate: inflate context_broker hydrate_context output past hard line cap."""
+    from test_v9_harness import test_gov_t48_context_hydrator_enforces_budget
+    path = Path(".agent/01-core/context_broker.py")
+
+    def setup():
+        original = path.read_text(encoding="utf-8")
+        marker = '    brief_markdown = "\\n".join(output_lines).rstrip() + "\\n"'
+        if marker not in original:
+            raise RuntimeError("hydrate_context brief_markdown join marker not found")
+        mutated = original.replace(
+            marker,
+            '    output_lines.extend(["overflow"] * 200)\n' + marker,
+            1,
+        )
+        backup = _backup_and_write(path, mutated)
+        return [(path, backup)]
+
+    return run_mutation("T48-DISABLE-HYDRATION-BUDGET", setup, test_gov_t48_context_hydrator_enforces_budget)
+
+
+def mut_t49_disable_asi06_governance_guard():
+    """Mutate: bypass OWASP ASI06 governance self-modification block in diff_gate.py."""
+    from test_v9_harness import test_gov_t49_diff_gate_enforces_scope_and_asi06
+    path = Path(".agent/01-core/diff_gate.py")
+
+    def setup():
+        original = path.read_text(encoding="utf-8")
+        marker = '"code": "ASI06_GOVERNANCE_PROTECTION",'
+        if marker not in original:
+            raise RuntimeError("ASI06 marker not found in diff_gate.py")
+        mutated = original.replace(marker, '"code": "DISABLED_GUARD",', 1)
+        backup = _backup_and_write(path, mutated)
+        return [(path, backup)]
+
+    return run_mutation("T49-DISABLE-ASI06-GUARD", setup, test_gov_t49_diff_gate_enforces_scope_and_asi06)
+
+
+def mut_t50_disable_env_secret_hook():
+    """Mutate: allow .env reads inside pre_tool_guard.py."""
+    from test_v9_harness import test_gov_t50_pre_tool_guard_blocks_dangerous_actions
+    path = Path(".agent/hooks/pre_tool_guard.py")
+
+    def setup():
+        original = path.read_text(encoding="utf-8")
+        marker = '"decision": "BLOCK",'
+        if marker not in original:
+            raise RuntimeError("BLOCK decision marker not found in pre_tool_guard.py")
+        mutated = original.replace(marker, '"decision": "ALLOW",', 1)
+        backup = _backup_and_write(path, mutated)
+        return [(path, backup)]
+
+    return run_mutation("T50-DISABLE-ENV-SECRET-HOOK", setup, test_gov_t50_pre_tool_guard_blocks_dangerous_actions)
+
+
+def mut_t51_drift_windsurfrules_to_v7():
+    """Mutate: introduce version drift in .windsurfrules and verify GOV-T51 catches it."""
+    from test_v9_harness import test_gov_t51_adapters_synced_zero_drift
+    path = Path(".windsurfrules")
+
+    def setup():
+        backup = _backup_and_write(path, "# Stale v7.0 windsurf rules\n")
+        return [(path, backup)]
+
+    return run_mutation("T51-DRIFT-WINDSURFRULES", setup, test_gov_t51_adapters_synced_zero_drift)
+
+
+def mut_t52_break_mcp_tools_list():
+    """Mutate: remove aos_doctor from MCP server tool definitions."""
+    from test_v9_harness import test_gov_t52_mcp_server_protocol_contract
+    path = Path(".agent/01-core/mcp_server.py")
+
+    def setup():
+        original = path.read_text(encoding="utf-8")
+        marker = '"name": "aos_doctor",'
+        if marker not in original:
+            raise RuntimeError("aos_doctor tool marker not found in mcp_server.py")
+        mutated = original.replace(marker, '"name": "aos_broken_tool",', 1)
+        backup = _backup_and_write(path, mutated)
+        return [(path, backup)]
+
+    return run_mutation("T52-BREAK-MCP-TOOLS-LIST", setup, test_gov_t52_mcp_server_protocol_contract)
+
+
+def mut_t55_unwire_refactoring_constitution():
+    """Mutate: remove refactoring-legacy-constitution.md from context-map.json."""
+    from test_v9_harness import test_gov_t55_golden_routing_evals_15_scenarios
+    path = Path(".agent/01-core/context-map.json")
+
+    def setup():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["capabilities"]["refactoring"]["resources"] = []
+        backup = _backup_and_write(path, json.dumps(data, indent=2) + "\n")
+        return [(path, backup)]
+
+    return run_mutation("T55-UNWIRE-REFACTORING-CONSTITUTION", setup, test_gov_t55_golden_routing_evals_15_scenarios)
+
+
 if __name__ == "__main__":
-    print("🧬 [AOS v8.0.0-rc.1] Running Mutation Tests...")
+    print("🧬 [AOS v9.0.0] Running Mutation Tests...")
     print("=" * 60)
     print("Each test introduces a deliberate violation and verifies")
     print("the governance check correctly detects it.\n")
@@ -860,6 +973,13 @@ if __name__ == "__main__":
         mut_t45_allow_source_approval_in_consumer,
         mut_t46_bypass_governed_bootstrap,
         mut_t11_boot_too_large,
+        mut_t47_drop_lesson_from_traceability,
+        mut_t48_disable_hydration_budget_cap,
+        mut_t49_disable_asi06_governance_guard,
+        mut_t50_disable_env_secret_hook,
+        mut_t51_drift_windsurfrules_to_v7,
+        mut_t52_break_mcp_tools_list,
+        mut_t55_unwire_refactoring_constitution,
     ]
 
     from test_rules import _is_aos_source_repo

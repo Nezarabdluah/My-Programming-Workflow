@@ -1,22 +1,38 @@
 {
   "schema_version": 1,
-  "task_id": "T035",
-  "title": "Zero-setup remote one-command bootstrap and simplified onboarding",
+  "task_id": "T036",
+  "title": "AOS v9.0.0 harness upgrade: 114-lesson distillation, Context Hydrator, Diff Gate, hooks, CLI and MCP",
   "classification": "sensitive",
   "capabilities": [
     "architecture",
+    "security",
     "testing"
   ],
   "affected_areas": [
-    "bootstrap.sh",
-    "bootstrap.ps1",
+    ".agent/01-core",
+    ".agent/hooks",
+    ".agent/05-references/books",
+    ".agent/profiles",
     ".agent/governance",
-    ".agent/profiles/project.json",
-    ".agent/03-workflows/init-project.md",
+    ".agent/adr",
+    ".agent/03-workflows",
+    ".agent/04-memory",
+    ".agent/aos.py",
+    ".agent/start.py",
+    ".agent/install.py",
+    ".agent/bootstrap.py",
+    ".agent/VERSION",
     ".agent/INDEX.md",
-    "README.md",
-    ".github/workflows",
-    ".agent/04-memory"
+    ".agent/AGENTS.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".cursorrules",
+    ".windsurfrules",
+    ".cursor/rules",
+    ".windsurf/rules",
+    ".claude/settings.json",
+    ".github",
+    "README.md"
   ],
   "risk": {
     "destructive": false,
@@ -30,7 +46,7 @@
   "approval": {
     "status": "approved",
     "provenance": "human",
-    "reference": "Navigator approved simplifying AOS to a true one-command experience and requested research-backed implementation."
+    "reference": "Navigator explicitly approved the AOS v9.0.0 implementation plan (step-by-step zero-breaking evolution)."
   },
   "verification": [
     "governance_compile",

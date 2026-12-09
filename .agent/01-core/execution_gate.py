@@ -1,22 +1,20 @@
-"""AOS v8 Execution Gate.
+"""AOS v9.0 Execution Gate.
 
-Single deterministic pre-execution decision:
-Task Contract -> validation -> Approval Engine -> Context Broker -> named checks.
-
-Exit codes:
-  0 = execution may proceed (AUTO_EXECUTE or HUMAN_APPROVED)
-  2 = HUMAN_REQUIRED
-  1 = invalid contract/configuration
+Single executable pre-implementation checkpoint combining:
+1. Task Contract validation
+2. Approval Engine evaluation
+3. Context Broker resolution (+ optional budget-enforced Context Hydration)
+4. Verification command resolution against the Project Profile
 """
 
 from __future__ import annotations
 
+import argparse
 import importlib.util
 import json
 from pathlib import Path
 
-
-CORE_DIR = Path(".agent/01-core")
+CORE_DIR = Path(__file__).resolve().parent
 TASK_PATH = Path(".agent/task-contracts/current.json")
 PROJECT_PATH = Path(".agent/profiles/project.json")
 POLICY_PATH = CORE_DIR / "approval-policy.json"
@@ -50,6 +48,9 @@ def evaluate_execution(
     policy: dict,
     registry: dict,
     context_map: dict,
+    *,
+    hydrate: bool = False,
+    root: Path = Path("."),
 ) -> dict:
     task_contract = _module("aos_task_contract_gate", CORE_DIR / "task_contract.py")
     approval_engine = _module("aos_approval_gate", CORE_DIR / "approval_engine.py")
@@ -72,7 +73,10 @@ def evaluate_execution(
         }
 
     try:
-        context = context_broker.resolve_context(task, project, context_map)
+        if hydrate:
+            context = context_broker.hydrate_context(task, project, context_map, root=root)
+        else:
+            context = context_broker.resolve_context(task, project, context_map)
     except Exception as exc:
         raise ExecutionGateError(str(exc)) from exc
 
@@ -88,33 +92,52 @@ def evaluate_execution(
             + ", ".join(sorted(unknown_checks))
         )
 
-    return {
+    output = {
         "status": "READY",
         "execution_mode": approval.get("execution_mode"),
         "task_id": task.get("task_id"),
         "approval": approval,
+        "budget_lines": context.get("budget_lines"),
+        "effective_capabilities": context.get("effective_capabilities", []),
         "resources": context.get("resources", []),
         "skipped_resources": context.get("skipped", []),
         "verification": requested_checks,
     }
+    if hydrate:
+        output["total_lines"] = context.get("total_lines")
+        output["truncated"] = context.get("truncated", [])
+        output["brief_markdown"] = context.get("brief_markdown", "")
+    return output
 
 
-def evaluate_current() -> dict:
+def evaluate_current(*, hydrate: bool = False) -> dict:
+    loader = _module("aos_core_loader_gate", CORE_DIR / "core_loader.py")
+    task_path = loader.resolve_task_contract_path(Path("."))
     return evaluate_execution(
-        _json(TASK_PATH),
+        _json(task_path),
         _json(PROJECT_PATH),
         _json(POLICY_PATH),
         _json(REGISTRY_PATH),
         _json(MAP_PATH),
+        hydrate=hydrate,
     )
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Evaluate AOS Execution Gate")
+    parser.add_argument("--hydrate", action="store_true", help="Include hydrated Mission Brief in JSON")
+    parser.add_argument("--brief", action="store_true", help="Print hydrated Markdown Mission Brief when READY")
+    args = parser.parse_args()
+
     try:
-        result = evaluate_current()
+        result = evaluate_current(hydrate=args.hydrate or args.brief)
     except ExecutionGateError as exc:
         print(json.dumps({"status": "FAIL", "error": str(exc)}, indent=2))
         return 1
+
+    if args.brief and result["status"] == "READY":
+        print(result.get("brief_markdown", ""))
+        return 0
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0 if result["status"] == "READY" else 2

@@ -1,7 +1,7 @@
-"""AOS v8 safe installer for consumer projects.
+"""AOS v9 safe installer for consumer projects.
 
 Preflight runs before any write:
-- fresh target -> sanitized install
+- fresh target -> sanitized install (excludes 202KB raw book archive by default)
 - recognized AOS target -> safe runtime upgrade, preserving project state
 - foreign/unknown agent infrastructure -> hard stop, no overwrite
 
@@ -27,19 +27,32 @@ RUNTIME_DIRS = [
     "06-templates",
     "governance",
     "adr",
+    "hooks",
 ]
 
 RUNTIME_FILES = [
     "INDEX.md",
     "AGENTS.md",
     "VERSION",
+    "aos.py",
+    "start.py",
 ]
 
 ROOT_ADAPTERS = [
     "AGENTS.md",
     "CLAUDE.md",
     ".cursorrules",
+    ".windsurfrules",
 ]
+
+NESTED_ADAPTERS = [
+    ".github/copilot-instructions.md",
+    ".cursor/rules/aos.mdc",
+    ".windsurf/rules/aos.md",
+    ".claude/settings.json",
+]
+
+RAW_BOOK_ARCHIVE_NAME = "engineering-books-16-distilled.txt"
 
 TECHNOLOGY_PROFILES = SOURCE_AGENT / "profiles" / "technology"
 EVIDENCE_README = SOURCE_AGENT / "evidence" / "README.md"
@@ -86,6 +99,8 @@ def _is_aos_adapter(path: Path) -> bool:
         return False
     if "AOS-MANAGED-ADAPTER" in text:
         return True
+    if path.name == "settings.json" and "pre_tool_guard.py" in text:
+        return True
     return (
         "AOS" in text
         and ".agent/01-core/boot-manifest.md" in text
@@ -118,12 +133,12 @@ def inspect_target(target_root: Path) -> dict:
                 f"{name} already exists and is not recognized as AOS-owned"
             )
 
-    copilot = target_root / ".github" / "copilot-instructions.md"
-    if copilot.exists() and not _is_aos_adapter(copilot):
-        conflicts.append(
-            ".github/copilot-instructions.md already exists and is not "
-            "recognized as AOS-owned"
-        )
+    for rel in NESTED_ADAPTERS:
+        path = target_root / rel
+        if path.exists() and not _is_aos_adapter(path):
+            conflicts.append(
+                f"{rel} already exists and is not recognized as AOS-owned"
+            )
 
     mode = "conflict" if conflicts else ("upgrade" if aos_existing else "fresh")
     return {
@@ -135,10 +150,10 @@ def inspect_target(target_root: Path) -> dict:
     }
 
 
-def _copy_dir(source: Path, target: Path) -> None:
+def _copy_dir(source: Path, target: Path, *, ignore=None) -> None:
     if not source.exists():
         raise InstallError(f"Missing runtime directory: {source}")
-    shutil.copytree(source, target, dirs_exist_ok=True)
+    shutil.copytree(source, target, dirs_exist_ok=True, ignore=ignore)
 
 
 def _copy_file(source: Path, target: Path) -> None:
@@ -154,7 +169,7 @@ def _backup_managed_adapters(target_root: Path) -> list[str]:
 
     candidates = [
         *(target_root / name for name in ROOT_ADAPTERS),
-        target_root / ".github" / "copilot-instructions.md",
+        *(target_root / rel for rel in NESTED_ADAPTERS),
     ]
 
     for path in candidates:
@@ -169,12 +184,17 @@ def _backup_managed_adapters(target_root: Path) -> list[str]:
     return backed_up
 
 
-def _install_runtime(target_root: Path) -> None:
+def _install_runtime(target_root: Path, *, include_archive: bool = False) -> None:
     target_agent = target_root / ".agent"
     target_agent.mkdir(parents=True, exist_ok=True)
 
     for name in RUNTIME_DIRS:
-        _copy_dir(SOURCE_AGENT / name, target_agent / name)
+        ignore = None
+        if name == "05-references" and not include_archive:
+            ignore = shutil.ignore_patterns(RAW_BOOK_ARCHIVE_NAME, "__pycache__")
+        else:
+            ignore = shutil.ignore_patterns("__pycache__")
+        _copy_dir(SOURCE_AGENT / name, target_agent / name, ignore=ignore)
 
     for name in RUNTIME_FILES:
         _copy_file(SOURCE_AGENT / name, target_agent / name)
@@ -196,15 +216,13 @@ def _install_runtime(target_root: Path) -> None:
         if source.exists():
             _copy_file(source, target_root / name)
 
-    copilot = SOURCE_ROOT / ".github" / "copilot-instructions.md"
-    if copilot.exists():
-        _copy_file(
-            copilot,
-            target_root / ".github" / "copilot-instructions.md",
-        )
+    for rel in NESTED_ADAPTERS:
+        source = SOURCE_ROOT / rel
+        if source.exists():
+            _copy_file(source, target_root / rel)
 
 
-def install(target_root: Path) -> dict:
+def install(target_root: Path, *, include_archive: bool = False) -> dict:
     """Install or safely upgrade AOS after a write-free preflight."""
     target_root = target_root.resolve()
     report = inspect_target(target_root)
@@ -221,7 +239,7 @@ def install(target_root: Path) -> dict:
         if report["mode"] == "upgrade"
         else []
     )
-    _install_runtime(target_root)
+    _install_runtime(target_root, include_archive=include_archive)
 
     return {
         **report,
@@ -244,6 +262,11 @@ def main() -> int:
         action="store_true",
         help="Inspect collisions only; make no changes.",
     )
+    parser.add_argument(
+        "--with-archive",
+        action="store_true",
+        help="Also copy the 202KB raw engineering-books-16-distilled.txt archive.",
+    )
     args = parser.parse_args()
 
     target = Path(args.target)
@@ -256,7 +279,7 @@ def main() -> int:
                 print(f"  CONFLICT: {conflict}")
             return 2 if result["mode"] == "conflict" else 0
 
-        result = install(target)
+        result = install(target, include_archive=args.with_archive)
     except InstallError as exc:
         print(f"INSTALL BLOCKED: {exc}")
         return 2

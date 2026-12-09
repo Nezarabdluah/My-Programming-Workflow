@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "aos_version": "9.0.0",
+  "source_archive": ".agent/05-references/books/engineering-books-16-distilled.txt",
+  "total_lessons": 114,
+  "constitutions_count": 10,
+  "lessons": {
+    "L001": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L002": [
+      ".agent/05-references/books/constitutions/ddd-constitution.md"
+    ],
+    "L003": [
+      ".agent/05-references/books/constitutions/ddd-constitution.md"
+    ],
+    "L004": [
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L005": [
+      ".agent/05-references/books/constitutions/perf-constitution.md"
+    ],
+    "L006": [
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L007": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L008": [
+      ".agent/05-references/books/constitutions/resilience-constitution.md"
+    ],
+    "L009": [
+      ".agent/05-references/books/constitutions/ddd-constitution.md"
+    ],
+    "L010": [
+      ".agent/05-references/books/constitutions/integration-constitution.md"
+    ],
+    "L011": [
+      ".agent/05-references/books/constitutions/arch-constitution.md",
+      ".agent/05-references/books/constitutions/resilience-constitution.md"
+    ],
+    "L012": [
+      ".agent/05-references/books/constitutions/devops-sre-constitution.md",
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L013": [
+      ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md",
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L014": [
+      ".agent/05-references/books/constitutions/arch-constitution.md",
+      ".agent/05-references/books/constitutions/integration-constitution.md",
+      ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md"
+    ],
+    "L015": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md",
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L016": [
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L017": [
+      ".agent/05-references/books/constitutions/resilience-constitution.md",
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L018": [
+      ".agent/05-references/books/constitutions/resilience-constitution.md"
+    ],
+    "L019": [
+      ".agent/05-references/books/constitutions/integration-constitution.md"
+    ],
+    "L020": [
+      ".agent/05-references/books/constitutions/perf-constitution.md"
+    ],
+    "L021": [
+      ".agent/05-references/books/constitutions/testing-qa-constitution.md"
+    ],
+    "L022": [
+      ".agent/05-references/books/constitutions/testing-qa-constitution.md"
+    ],
+    "L023": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L024": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L025": [
+      ".agent/05-references/books/constitutions/ddd-constitution.md"
+    ],
+    "L026": [
+      ".agent/05-references/books/constitutions/perf-constitution.md"
+    ],
+    "L027": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L028": [
+      ".agent/05-references/books/constitutions/resilience-constitution.md"
+    ],
+    "L029": [
+      ".agent/05-references/books/constitutions/perf-constitution.md"
+    ],
+    "L030": [
+      ".agent/05-references/books/constitutions/resilience-constitution.md"
+    ],
+    "L031": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L032": [
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L033": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L034": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L035": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L036": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L037": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L038": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L039": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L040": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L041": [
+      ".agent/05-references/books/constitutions/ddd-constitution.md"
+    ],
+    "L042": [
+      ".agent/05-references/books/constitutions/ddd-constitution.md"
+    ],
+    "L043": [
+      ".agent/05-references/books/constitutions/ddd-constitution.md"
+    ],
+    "L044": [
+      ".agent/05-references/books/constitutions/ddd-constitution.md"
+    ],
+    "L045": [
+      ".agent/05-references/books/constitutions/ddd-constitution.md"
+    ],
+    "L046": [
+      ".agent/05-references/books/constitutions/ddd-constitution.md"
+    ],
+    "L047": [
+      ".agent/05-references/books/constitutions/ddd-constitution.md"
+    ],
+    "L048": [
+      ".agent/05-references/books/constitutions/ddd-constitution.md"
+    ],
+    "L049": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L050": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L051": [
+      ".agent/05-references/books/constitutions/arch-constitution.md",
+      ".agent/05-references/books/constitutions/testing-qa-constitution.md"
+    ],
+    "L052": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L053": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L054": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L055": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L056": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L057": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L058": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L059": [
+      ".agent/05-references/books/constitutions/arch-constitution.md",
+      ".agent/05-references/books/constitutions/perf-constitution.md"
+    ],
+    "L060": [
+      ".agent/05-references/books/constitutions/arch-constitution.md"
+    ],
+    "L061": [
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L062": [
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L063": [
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L064": [
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L065": [
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L066": [
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L067": [
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L068": [
+      ".agent/05-references/books/constitutions/security-constitution.md"
+    ],
+    "L069": [
+      ".agent/05-references/books/constitutions/perf-constitution.md"
+    ],
+    "L070": [
+      ".agent/05-references/books/constitutions/perf-constitution.md"
+    ],
+    "L071": [
+      ".agent/05-references/books/constitutions/resilience-constitution.md"
+    ],
+    "L072": [
+      ".agent/05-references/books/constitutions/perf-constitution.md"
+    ],
+    "L073": [
+      ".agent/05-references/books/constitutions/perf-constitution.md"
+    ],
+    "L074": [
+      ".agent/05-references/books/constitutions/perf-constitution.md"
+    ],
+    "L075": [
+      ".agent/05-references/books/constitutions/perf-constitution.md"
+    ],
+    "L076": [
+      ".agent/05-references/books/constitutions/resilience-constitution.md"
+    ],
+    "L077": [
+      ".agent/05-references/books/constitutions/resilience-constitution.md"
+    ],
+    "L078": [
+      ".agent/05-references/books/constitutions/devops-sre-constitution.md"
+    ],
+    "L079": [
+      ".agent/05-references/books/constitutions/testing-qa-constitution.md"
+    ],
+    "L080": [
+      ".agent/05-references/books/constitutions/devops-sre-constitution.md"
+    ],
+    "L081": [
+      ".agent/05-references/books/constitutions/devops-sre-constitution.md"
+    ],
+    "L082": [
+      ".agent/05-references/books/constitutions/devops-sre-constitution.md"
+    ],
+    "L083": [
+      ".agent/05-references/books/constitutions/integration-constitution.md"
+    ],
+    "L084": [
+      ".agent/05-references/books/constitutions/integration-constitution.md"
+    ],
+    "L085": [
+      ".agent/05-references/books/constitutions/integration-constitution.md"
+    ],
+    "L086": [
+      ".agent/05-references/books/constitutions/integration-constitution.md"
+    ],
+    "L087": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md"
+    ],
+    "L088": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md"
+    ],
+    "L089": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md"
+    ],
+    "L090": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md"
+    ],
+    "L091": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md"
+    ],
+    "L092": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md"
+    ],
+    "L093": [
+      ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md"
+    ],
+    "L094": [
+      ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md"
+    ],
+    "L095": [
+      ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md"
+    ],
+    "L096": [
+      ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md"
+    ],
+    "L097": [
+      ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md"
+    ],
+    "L098": [
+      ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md"
+    ],
+    "L099": [
+      ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md"
+    ],
+    "L100": [
+      ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md"
+    ],
+    "L101": [
+      ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md"
+    ],
+    "L102": [
+      ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md"
+    ],
+    "L103": [
+      ".agent/05-references/books/constitutions/devops-sre-constitution.md"
+    ],
+    "L104": [
+      ".agent/05-references/books/constitutions/devops-sre-constitution.md"
+    ],
+    "L105": [
+      ".agent/05-references/books/constitutions/devops-sre-constitution.md"
+    ],
+    "L106": [
+      ".agent/05-references/books/constitutions/devops-sre-constitution.md"
+    ],
+    "L107": [
+      ".agent/05-references/books/constitutions/devops-sre-constitution.md"
+    ],
+    "L108": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md"
+    ],
+    "L109": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md"
+    ],
+    "L110": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md"
+    ],
+    "L111": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md"
+    ],
+    "L112": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md"
+    ],
+    "L113": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md"
+    ],
+    "L114": [
+      ".agent/05-references/books/constitutions/agent-reasoning-constitution.md"
+    ]
+  }
+}
