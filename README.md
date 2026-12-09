@@ -1,22 +1,24 @@
 <p align="center">
   <h1 align="center">🤖 AOS — Agent Operating System</h1>
   <p align="center">
-    <strong>v8.0.0-rc.1</strong> · Governed execution for AI coding agents<br>
-    Language-Agnostic · Framework-Agnostic · Editor-Agnostic
+    <strong>v9.0.0</strong> · Governed execution harness for AI coding agents<br>
+    Language-Agnostic · Framework-Agnostic · Editor-Agnostic · Zero-Dependency MCP
   </p>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-8.0.0--rc.1-blue" alt="version">
-  <img src="https://img.shields.io/badge/governance-46%20checks-brightgreen" alt="governance">
-  <img src="https://img.shields.io/badge/mutations-33%2F33%20detected-brightgreen" alt="mutations">
+  <img src="https://img.shields.io/badge/version-9.0.0-blue" alt="version">
+  <img src="https://img.shields.io/badge/governance-56%20checks-brightgreen" alt="governance">
+  <img src="https://img.shields.io/badge/mutations-40%2F40%20detected-brightgreen" alt="mutations">
   <img src="https://img.shields.io/badge/boot-%E2%89%A4150%20lines-success" alt="boot budget">
-  <img src="https://img.shields.io/badge/pipeline-9%20stages-red" alt="pipeline">
-  <img src="https://img.shields.io/badge/books-16%20distilled-purple" alt="books">
+  <img src="https://img.shields.io/badge/constitutions-10%20%28114%2F114%20lessons%29-purple" alt="constitutions">
+  <img src="https://img.shields.io/badge/evals-15%20golden%20scenarios-teal" alt="golden evals">
+  <img src="https://img.shields.io/badge/MCP-zero--dep%20stdio-orange" alt="mcp">
 </p>
 
 <p align="center">
-  <strong>Architecture · Security · Testing · DevOps · UX · Performance · Memory · Evidence · Governance</strong>
+  <strong>Architecture · Security (OWASP 2025 + Agentic) · Testing · DevOps · UX · Performance · Memory · Diff Gate · Hooks · MCP · Governance</strong><br>
+  <a href="CHANGELOG.md">Release Notes (CHANGELOG.md)</a> · <a href="#-quick-start--one-command">Quick Start</a> · <a href="#unified-cli--mcp-setup">CLI &amp; MCP Setup</a>
 </p>
 
 ---
@@ -63,12 +65,12 @@ AOS turns an AI coding agent from “a model that edits files” into a governed
 | 🌐 **API & Network** | API contracts, payload design, latency/chatty-call review, versioning guidance | `.agent/02-rules/network-and-api.md` |
 | 🎨 **Frontend & UX** | UX review, accessibility, responsive behavior, frontend workflow guidance | `.agent/03-workflows/create-frontend-module.md`, UX workflow |
 | 📱 **Mobile QA** | Environment discovery, build verification, scenarios, evidence reporting | `.agent/03-workflows/mobile-qa/` |
-| 🧠 **Memory & Learning** | Project context, decisions, learned mistakes, durable patterns, merge-safe handoff | `.agent/04-memory/` |
-| 🤖 **Autonomous Execution** | `AUTO_EXECUTE`, `HUMAN_APPROVED`, `HUMAN_REQUIRED` modes | Execution Gate + Approval Engine |
-| 🎯 **Context Control** | Context Broker selects only relevant rules/workflows/references | `context_broker.py`, `context-map.json` |
-| 🧾 **Executable Evidence** | Named checks, PASS/FAIL from exit code, SHA-256 Evidence History | `evidence_recorder.py`, `.agent/evidence/` |
-| 🛡️ **Governance** | 46 checks + 33 mutation tests proving checks can fail | `.agent/governance/` |
-| 📚 **Engineering Knowledge** | 16 distilled books, 6 constitutions, REF/OPS/QA catalogs, prompts/templates | `.agent/05-references/`, `.agent/06-templates/` |
+| 🧠 **Memory & Learning** | Project context, decisions, 3/3 mistake auto-escalation, >30d pruning, merge-safe checkpoints | `.agent/04-memory/`, `memory_manager.py` |
+| 🤖 **Autonomous Execution** | `AUTO_EXECUTE`, `HUMAN_APPROVED`, `HUMAN_REQUIRED` modes + unified `aos.py` CLI & MCP | Execution Gate + `aos.py` + `mcp_server.py` |
+| 🎯 **Context Control** | Context Broker & Hydrator extracts exact anchors under hard line budgets | `context_broker.py`, `context-map.json` |
+| 🧾 **Executable Evidence** | Diff Gate (`diff_gate.py`), runtime hooks, named checks, SHA-256 Evidence History | `diff_gate.py`, `evidence_recorder.py`, `.agent/hooks/` |
+| 🛡️ **Governance** | 56 governance checks (incl. 15 Golden Routing Evals) + 40/40 mutation tests | `.agent/governance/` |
+| 📚 **Engineering Knowledge** | 16 distilled books (114/114 lessons traced 1:1), 10 stack-agnostic constitutions, REF/OPS/QA catalogs | `.agent/05-references/`, `.agent/06-templates/` |
 
 > **Important:** this README is the complete user-facing overview. It is **not** a second runtime authority. Executable truth remains in `boot-manifest.md`, Task Contract, Execution Gate, Context Map, Profiles, and Project Profile.
 
@@ -196,7 +198,7 @@ AOS-managed root adapters are backed up before refresh.
 
 ### Project discovery
 
-Bootstrap detects only facts supported by files that actually exist, including common Node/TypeScript, .NET, Python, Go, Rust, Maven, and Gradle markers.
+Bootstrap detects only facts supported by files that actually exist, including common Node/TypeScript, .NET, Python, Go, Rust, Flutter/Dart, Maven, and Gradle markers, and activates matching Technology Profiles automatically.
 
 It can register proven build/test/lint commands in the Project Profile. If stack evidence is weak, bootstrap returns `NEEDS_REVIEW` instead of inventing a stack.
 
@@ -280,25 +282,25 @@ Pipeline depth is proportional to task risk. AOS does not force every task throu
 # Capability map
 
 ```text
-                           🤖 AOS v8
+                           🤖 AOS v9
                               │
        ┌──────────────────────┼──────────────────────┐
        │                      │                      │
        ▼                      ▼                      ▼
  🟦 ENGINEERING          🔐 SECURITY            🧪 QUALITY
- Architecture            Threat Model            Unit Tests
- DDD / Clean Arch        Auth / AuthZ             Integration
- API / Network           Secrets                 E2E
- DB / Performance        Dependencies            Mobile QA
+ Architecture            OWASP 2025 + Agentic    15 Golden Evals
+ DDD / Clean Arch        Pre-Tool Hooks          Unit / Integration
+ Refactoring / Legacy    Diff Gate + ASI06       E2E / QA Detective
+ DB / API / Perf         Secrets & Deps          Mobile QA
        │                      │                      │
        └──────────────┬───────┴──────────┬───────────┘
                       │                  │
                       ▼                  ▼
                🚀 OPERATIONS        🧠 INTELLIGENCE
-               CI / DevOps           Context Broker
-               Deployment            Tech Profiles
-               Rollback              16 Books
-               Post-Launch           6 Constitutions
+               CI / DevOps / SRE     Context Hydrator
+               Unified CLI (aos.py)  6 Tech Profiles
+               Zero-Dep MCP Server   114/114 Lessons
+               Doctor & Adapter Sync 10 Constitutions
                       │                  │
                       └─────────┬────────┘
                                 ▼
@@ -306,7 +308,7 @@ Pipeline depth is proportional to task risk. AOS does not force every task throu
                          Execution Gate
                       Approval Provenance
                        Evidence History
-                       Merge-safe Memory
+                     Living Merge-Safe Memory
 ```
 
 ---
@@ -315,17 +317,60 @@ Pipeline depth is proportional to task risk. AOS does not force every task throu
 
 | File | Role |
 |---|---|
+| `.agent/aos.py` | Unified zero-dependency CLI (`start`, `gate`, `hydrate`, `diff-check`, `check`, `archive`, `sync`, `map`, `doctor`, `verify`, `mcp`) |
 | `.agent/01-core/boot-manifest.md` | Canonical runtime contract |
 | `.agent/01-core/task_contract.py` | Validates structured task contracts |
-| `.agent/01-core/execution_gate.py` | Unified pre-execution decision |
+| `.agent/01-core/execution_gate.py` | Unified pre-execution decision + hydrated Mission Brief (`--brief`) |
 | `.agent/01-core/approval_engine.py` | Approval provenance + hard-stop policy |
 | `.agent/01-core/approval-policy.json` | Executable approval rules |
 | `.agent/01-core/approval-registry.json` | Verified ADR/pattern approval sources |
-| `.agent/01-core/context_broker.py` | Deterministic context resolver |
-| `.agent/01-core/context-map.json` | Executable capability → resource map |
-| `.agent/01-core/evidence_recorder.py` | Runs named checks + records Evidence |
+| `.agent/01-core/context_broker.py` | Deterministic context resolver + budgeted anchor hydrator (`--hydrate`) |
+| `.agent/01-core/context-map.json` | Executable v2 capability → resource map (16 capabilities, priorities, budgets) |
+| `.agent/01-core/diff_gate.py` | Post-edit Layer 2 guard: scope drift, undeclared risks, OWASP ASI06, secrets, A03 deps |
+| `.agent/01-core/evidence_recorder.py` | Runs named checks with timeout/git HEAD/stderr tail + SHA-256 Evidence History |
+| `.agent/01-core/adapter_sync.py` | Single-source generator syncing all 8 IDE adapters & Claude hooks with zero drift |
+| `.agent/01-core/mcp_server.py` | Zero-dependency stdio JSON-RPC 2.0 MCP server exposing 7 native AOS tools |
+| `.agent/01-core/doctor.py` | Self-diagnostics detecting adapter drift, Init Fossilization, and unwired assets |
+| `.agent/01-core/memory_manager.py` | Living memory: 3/3 mistake auto-escalation, >30d pruning, merge-safe checkpoints |
+| `.agent/hooks/pre_tool_guard.py` | Deterministic pre-tool hook blocking `.env`/secrets & destructive shell commands |
+| `.agent/hooks/stop_gate.py` | Deterministic completion hook enforcing Diff Gate + Evidence readiness |
 | `.agent/profiles/project.json` | Project-specific stack, commands, affected-area routing |
-| `.agent/profiles/technology/` | Optional Technology Profiles |
+| `.agent/profiles/technology/` | 6 optional Technology Profiles (`full-stack-web`, `node-typescript`, `dotnet-angular`, `python-backend`, `mobile-app`, `go-rust`) |
+
+## Unified CLI & MCP Setup
+
+Run every AOS operation through a single zero-dependency CLI:
+
+```bash
+python .agent/aos.py start             # Print canonical boot prompt (--copy to clipboard)
+python .agent/aos.py gate --brief      # Evaluate Execution Gate & print budgeted Mission Brief
+python .agent/aos.py hydrate           # Render deduplicated context brief under line cap
+python .agent/aos.py diff-check        # Enforce scope, sensitive paths, OWASP ASI06 & secret scan
+python .agent/aos.py check <name>      # Run named Project Profile check & record evidence
+python .agent/aos.py archive           # Archive current Evidence Bundle with SHA-256 hash
+python .agent/aos.py sync --check      # Verify all 8 AI tool adapters & Claude hooks (zero drift)
+python .agent/aos.py doctor            # Run self-diagnostics (drift, wiring, Init Fossilization)
+python .agent/aos.py map --write       # Refresh auto-indexed codebase map
+python .agent/aos.py verify            # Run all 56 governance checks, 40 mutations & 15 evals
+python .agent/aos.py mcp               # Start local zero-dependency stdio MCP server
+```
+
+### Connect AOS MCP to Claude Code, Cursor, or Windsurf
+
+Register AOS as a local stdio MCP server to expose all 7 native tools (`aos_boot`, `aos_gate`, `aos_diff_gate`, `aos_verify`, `aos_search_knowledge`, `aos_record_mistake`, `aos_doctor`) with zero external packages:
+
+```json
+{
+  "mcpServers": {
+    "aos": {
+      "command": "python3",
+      "args": [".agent/aos.py", "mcp"]
+    }
+  }
+}
+```
+
+> On Windows, replace `"python3"` with `"python"`. See [CHANGELOG.md](CHANGELOG.md) for the full `v9.0.0` release notes.
 
 ---
 
@@ -502,26 +547,24 @@ Boot Memory is merge-safe: current branch, PR status, mergeability, and queued C
 
 AOS includes:
 
-- **16 distilled engineering books**
-- **6 constitutions**
+- **16 distilled engineering books (114/114 lessons traced 1:1)** via `knowledge-traceability.json`
+- **10 stack-agnostic constitutions** (`arch`, `ddd`, `security`, `perf`, `resilience`, `integration`, `refactoring-legacy`, `testing-qa`, `devops-sre`, `agent-reasoning`)
 - REF / OPS / QA catalogs
-- specialized rules
-- workflows
-- templates and prompts
+- specialized rules, workflows, templates, and prompts
 
-Knowledge is loaded **on demand**, not as a giant prompt.
+Knowledge is **hydrated on demand under hard line budgets**, not pasted as a giant prompt, and the 202KB raw book transcript is kept in the AOS source repo while excluded from default consumer installs.
 
 ```text
 Task Contract
   ↓
 Execution Gate
   ↓
-Context Broker
+Context Broker + Hydrator (budgeted, deduplicated)
   ↓
-only the relevant rule / workflow / reference anchors
+only the relevant constitutions / rules / workflow / reference anchors
 ```
 
-This keeps context focused while retaining access to deeper engineering knowledge.
+This keeps context focused while retaining 100% of deep engineering knowledge.
 
 ---
 
@@ -530,19 +573,21 @@ This keeps context focused while retaining access to deeper engineering knowledg
 Full verification:
 
 ```bash
-python .agent/governance/verify.py
+python .agent/aos.py verify
+# or directly: python .agent/governance/verify.py
 ```
 
-Current RC baseline:
+Current v9.0.0 baseline:
 
-- **46 governance checks**
-- **33/33 mutation violations detected**
+- **56 governance checks** (including **15 Golden Routing Eval scenarios**)
+- **40/40 mutation violations detected**
 - **Boot Context hard gate: ≤150 lines**
-- Evidence Bundle verified
-- Evidence History verified
-- sanitized installation behaviorally tested
-- README capability coverage governed
-- version consistency governed
+- **114/114 book lessons** verified 1:1 against 10 wired constitutions
+- **Diff Gate & Pre-Tool Hooks** verified (scope drift, OWASP ASI06, secret leaks, destructive commands)
+- **8 managed AI tool adapters** verified synced with zero drift (`aos.py sync --check`)
+- **Zero-dependency MCP server** protocol verified (`initialize`, `tools/list`, `tools/call`)
+- Evidence Bundle + SHA-256 Evidence History verified
+- sanitized installation & consumer archive exclusion behaviorally tested
 
 Mutation tests deliberately break the operating system and prove the relevant governance check catches the violation.
 
@@ -552,18 +597,23 @@ Mutation tests deliberately break the operating system and prove the relevant go
 
 ```text
 .agent/
-├── 01-core/                  # execution, approval, context, evidence
+├── aos.py                    # unified zero-dependency CLI
+├── start.py                  # cross-platform boot helper
+├── install.py                # safe consumer installer (excludes raw archive by default)
+├── bootstrap.py              # one-command bootstrap orchestrator
+├── 01-core/                  # gate, approval, hydrator, diff-gate, evidence, MCP, doctor, memory
 ├── 02-rules/                 # architecture/security/DB/API/testing rules
 ├── 03-workflows/             # features, QA, security, pipeline, deployment
 │   ├── master-pipeline/
 │   ├── mobile-qa/
 │   └── security-gate/
 ├── 04-memory/                # context, ADRs, mistakes, project knowledge
-├── 05-references/            # books, constitutions, reference catalogs
+├── 05-references/            # 10 constitutions, 114-lesson ledger, REF/OPS/QA catalogs
 ├── 06-templates/             # engineering templates
+├── hooks/                    # pre_tool_guard.py, stop_gate.py
 ├── profiles/
 │   ├── project.json
-│   └── technology/
+│   └── technology/           # 6 stack-specific Technology Profiles
 ├── task-contracts/
 │   └── current.json
 ├── evidence/
@@ -577,6 +627,7 @@ Mutation tests deliberately break the operating system and prove the relevant go
     ├── test_memory.py
     ├── test_context.py
     ├── test_execution.py
+    ├── test_v9_harness.py
     └── test_mutations.py
 ```
 
@@ -604,7 +655,7 @@ This boundary lets README stay rich and friendly without duplicating executable 
 
 # Architecture decisions
 
-Current v8 direction:
+Current v9 direction:
 
 - ADR-006 — Vertical Slice → optional Technology Profile
 - ADR-007 — resources/references → on-demand
@@ -615,6 +666,9 @@ Current v8 direction:
 - ADR-012 — merge-safe durable Boot Memory
 - ADR-013 — sanitized two-phase consumer installation
 - ADR-014 — README as complete user-facing capability map
+- ADR-015 — one-command collision-safe bootstrap
+- ADR-016 — thin remote launchers for zero-setup onboarding
+- ADR-017 — v9.0 Harness: 114-lesson 1:1 distillation, Context Hydration, Diff Gate, runtime hooks & zero-dep MCP
 
 ---
 
@@ -623,7 +677,9 @@ Current v8 direction:
 Before submitting a non-trivial AOS change:
 
 ```bash
-python .agent/01-core/execution_gate.py
+python .agent/aos.py gate --brief
+python .agent/aos.py diff-check
+python .agent/aos.py doctor
 python .agent/01-core/evidence_recorder.py --check governance_compile
 python .agent/01-core/evidence_recorder.py --check governance_verify
 ```
@@ -639,6 +695,6 @@ MIT License — see [LICENSE](LICENSE).
 ---
 
 <p align="center">
-  <strong>AOS v8.0.0-rc.1</strong><br>
-  Deterministic context · Verified approvals · Executable evidence · Mutation-tested governance
+  <strong>AOS v9.0.0</strong><br>
+  114-Lesson Constitutions · Budgeted Hydration · Diff Gate & Hooks · Zero-Dep MCP · 56 Checks & 40/40 Mutations
 </p>

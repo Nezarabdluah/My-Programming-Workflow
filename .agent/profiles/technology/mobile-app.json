@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "mobile-app",
+  "applies_when": ["react-native", "expo", "flutter"],
+  "capabilities": ["mobile-qa", "frontend", "testing"],
+  "sensitive_paths": ["ios", "android", "app.json", "app.config.ts", "pubspec.yaml"],
+  "notes": [
+    "Activates profile-gated Mobile QA orchestration alongside offline/secure-storage hygiene."
+  ]
+}

@@ -1,4 +1,4 @@
-"""AOS v8 one-command bootstrap.
+"""AOS v9 one-command bootstrap.
 
 One command performs:
 preflight -> safe install/upgrade -> project discovery -> target-specific
@@ -76,12 +76,8 @@ def discover_project(root: Path) -> dict:
     ecosystems = set()
     commands = {
         "aos_compile": (
-            "python -m compileall -q .agent/governance "
-            ".agent/01-core/context_broker.py "
-            ".agent/01-core/approval_engine.py "
-            ".agent/01-core/evidence_recorder.py "
-            ".agent/01-core/task_contract.py "
-            ".agent/01-core/execution_gate.py"
+            "python -m compileall -q .agent/governance .agent/01-core "
+            ".agent/hooks .agent/aos.py .agent/start.py"
         ),
         "aos_verify": "python .agent/governance/verify.py",
     }
@@ -178,6 +174,11 @@ def discover_project(root: Path) -> dict:
             commands.setdefault("project_build", "mvnw.cmd package")
             commands.setdefault("project_test", "mvnw.cmd test")
 
+    if (root / "pubspec.yaml").exists():
+        ecosystems.add("flutter")
+        languages.add("dart")
+        evidence.append("pubspec.yaml")
+
     if not languages:
         languages.add("unknown")
 
@@ -189,6 +190,19 @@ def discover_project(root: Path) -> dict:
         project_type = "generic"
 
     technology_profiles = []
+    if "node" in ecosystems and "typescript" in languages:
+        technology_profiles.append("node-typescript")
+    if "dotnet" in ecosystems and "node" in ecosystems:
+        technology_profiles.append("dotnet-angular")
+    if "python" in ecosystems:
+        technology_profiles.append("python-backend")
+    if "go" in ecosystems or "rust" in ecosystems:
+        technology_profiles.append("go-rust")
+    if (
+        (root / "pubspec.yaml").exists()
+        or ((root / "ios").is_dir() and (root / "android").is_dir())
+    ):
+        technology_profiles.append("mobile-app")
     if "node" in ecosystems and ecosystems.intersection(
         {"dotnet", "python", "go", "rust", "maven", "gradle"}
     ):
@@ -315,6 +329,7 @@ def initialize_target(root: Path, discovery: dict, *, preserve_existing: bool) -
             "# Codebase Map\n\n"
             f"- Project type: {discovery['project_type']}\n"
             f"- Languages: {', '.join(discovery['languages'])}\n"
+            f"- Technology profiles: {', '.join(discovery['technology_profiles']) or 'none'}\n"
             "- Discovery evidence: "
             f"{', '.join(discovery['discovery_evidence']) or 'none — review required'}\n"
         ),
@@ -407,6 +422,7 @@ def bootstrap(target_root: Path, *, verify: bool = True) -> dict:
         "project_id": discovery["project_id"],
         "project_type": discovery["project_type"],
         "languages": discovery["languages"],
+        "technology_profiles": discovery["technology_profiles"],
         "commands": sorted(discovery["commands"]),
         "written": initialized["written"],
         "preserved_state": install_result["preserved_state"],
@@ -453,6 +469,8 @@ def main() -> int:
     print(f"Target: {result['target']}")
     print(f"Project: {result['project_id']} ({result['project_type']})")
     print(f"Languages: {', '.join(result['languages'])}")
+    if result.get("technology_profiles"):
+        print(f"Profiles: {', '.join(result['technology_profiles'])}")
     print(f"Checks/commands: {', '.join(result['commands'])}")
     if result["status"] == "READY":
         print("Ready: open the project and give your coding agent a task.")

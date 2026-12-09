@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "node-typescript",
+  "applies_when": ["node", "typescript", "react", "nextjs", "vite"],
+  "capabilities": ["api", "frontend", "testing"],
+  "sensitive_paths": ["src/auth", "src/middleware", "prisma", "drizzle", ".github/workflows"],
+  "notes": [
+    "Enforce strict TypeScript (tsc --noEmit), pinned lockfiles, and bounded API payloads."
+  ]
+}

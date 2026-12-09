@@ -1,4 +1,4 @@
-# INDEX.md — AOS v8.0.0-rc.1 Resource Catalog
+# INDEX.md — AOS v9.0.0 Resource Catalog
 
 > Descriptive catalog only. Runtime authority is `01-core/boot-manifest.md`. Do not load this file at boot unless navigation requires it.
 
@@ -7,9 +7,10 @@
 |------|-------------|
 | `../bootstrap.sh` / `../bootstrap.ps1` | Public zero-setup launchers: temporary download → governed bootstrap → cleanup |
 | `01-core/boot-manifest.md` | Canonical runtime contract: boot, routing, budget, governance, handoff |
+| `aos.py` | Unified zero-dependency CLI (`start|gate|hydrate|diff-check|check|archive|sync|map|doctor|record-mistake|checkpoint|verify|mcp`) |
 | `bootstrap.py` | Governed bootstrap engine used by the public launchers: preflight → safe install/upgrade → discovery → initialization → portable verification |
-| `install.py` | Advanced/internal safe installer used by bootstrap; supports write-free preflight and state-preserving upgrades |
-| `start.py` | Boot prompt helper; `--check` runs full `governance/verify.py` |
+| `install.py` | Advanced/internal safe installer used by bootstrap; supports write-free preflight, state-preserving upgrades, and excludes raw 202KB archive by default |
+| `start.py` | Boot prompt helper with cross-platform clipboard; `--check` runs full `governance/verify.py` |
 | `VERSION` | Version number, last sync date, and source path |
 
 ## 01-core/ — Core (boot manifest canonical; others on demand)
@@ -20,14 +21,21 @@
 | `task-classification.md` | 🟢/🟡/🔴 classification indicators, keywords, scope, and the Zero-Trust escalation rule |
 | `token-budget.md` | Supplemental selective-loading guidance; boot limits are defined by boot-manifest/governance |
 | `collaboration-rules.md` | Pair-programming protocol: Driver/Navigator roles, step & proof, stop gates, response structure |
-| `context-map.json` | Executable capability→resource map plus generic risk→capability derivation |
-| `context_broker.py` | Deterministic resolver for explicit + risk-derived + affected-area-derived capabilities |
+| `context-map.json` | Executable v2 capability→resource map (16 capabilities, priorities, line budgets, risk→capability derivation) |
+| `context_broker.py` | Deterministic resolver + budgeted Context Hydrator (`--hydrate`, `--brief`) with anchor extraction & deduplication |
 | `approval-policy.json` | Executable hard-stop/provenance approval policy |
 | `approval-registry.json` | Verified ADR/pattern provenance registry with capability/risk scope |
 | `approval_engine.py` | Deterministic approval evaluator with explicit execution modes |
 | `task_contract.py` | Machine validation for Task Contract schema/risk/provenance fields |
-| `execution_gate.py` | Unified pre-execution decision: validation → approval → context → checks |
-| `evidence_recorder.py` | Runs named checks, derives PASS/FAIL, archives SHA-256 Evidence History |
+| `execution_gate.py` | Unified pre-execution decision: validation → approval → hydrated context → checks |
+| `diff_gate.py` | Layer 2 Diff Gate: scope drift, undeclared risks, OWASP ASI06 governance guard, A03 dependency alerts, secret scanner |
+| `evidence_recorder.py` | Runs named checks with timeout/git HEAD/changed files/stderr tail, derives PASS/FAIL, archives SHA-256 Evidence History |
+| `adapter_sync.py` | Single source of truth for syncing all 8 AI tool adapters and Claude hooks with zero drift |
+| `mcp_server.py` | Zero-dependency stdio JSON-RPC 2.0 MCP server exposing 7 AOS tools |
+| `doctor.py` | Self-diagnostics: detects adapter drift, Init Fossilization, unwired constitutions, and missing hooks |
+| `codebase_mapper.py` | Deterministic codebase structure & entry-point mapper |
+| `memory_manager.py` | Living Memory manager: 3/3 mistake auto-escalation, >30d pruning, merge-safe checkpoints |
+| `core_loader.py` | Cached core loader & Git branch/worktree-aware contract/evidence path resolver |
 | `wiring-registry.md` | Human-readable capability/resource catalog mirroring the executable map |
 
 ## profiles/ + task-contracts/ — Sprint 2 execution contracts
@@ -92,8 +100,9 @@
 |----------------|-------------|
 | `engineering-rules-catalog-REF.md` | The 34 `[REF-*]` directives in 8 categories (ARCH×7, DB×7, SEC×5, NET×5, TEST×2, OBS×2, RES×1, AI×1) |
 | `books/00-master-index.md` | Lifecycle resource index; candidate resources by stage, selectively loaded under ADR-007 |
-| `books/constitutions/` | **6 actionable constitution files** extracted from 16 engineering books (arch, ddd, security, perf, resilience, integration) |
-| `books/engineering-books-16-distilled.txt` | 16 distilled books (archive — educational content, grep by lesson number or keyword) |
+| `books/constitutions/` | **10 stack-agnostic constitution files** distilling 114/114 engineering book lessons (arch, ddd, security, perf, resilience, integration, refactoring-legacy, testing-qa, devops-sre, agent-reasoning) |
+| `books/knowledge-traceability.json` | 1:1 traceability ledger proving all 114 lessons (`L001`..`L114`) are distilled with zero loss |
+| `books/engineering-books-16-distilled.txt` | 16 distilled books (source archive — kept in source repo, excluded from default consumer installs) |
 | `prompts/` | Ready-made optimized prompts: `backend-prompts.md`, `frontend-prompts.md`, `debugging-prompts.md` |
 | `qa-testing/qa-testing-strategy-and-automation.md` | QA strategy + automation (11 `[QA-*]` anchors) |
 | `devops-ops/devops-enterprise-and-production-readiness.md` | DevOps + security + performance + monitoring (18 `[OPS-*]` anchors) |
@@ -107,15 +116,22 @@
 | `github-security-gate.yml` | GitHub Actions CI/CD security workflow template |
 | `pull_request_template.md` | PR template with security gate attestation |
 
+## 🛡️ hooks/ — Deterministic Runtime Tool Hooks
+| File | Description |
+|------|-------------|
+| `pre_tool_guard.py` | Blocks `.env`/secret file access and destructive shell commands before execution |
+| `stop_gate.py` | Verifies Diff Gate + Evidence status before allowing task completion |
+
 ## 🏛️ adr/ — Architecture Decision Records
 | File | Description |
 |------|-------------|
 | `adr-template.md` | ADR template (context, decision, rejected alternatives, consequences) |
+| `system-decisions.md` | Bundled runtime ADRs (ADR-006 through ADR-017) |
 
 ## ⚙️ governance/ — Deterministic Enforcement (Python)
 | File | Description |
 |------|-------------|
-| `runner.py` | Core governance runner |
+| `runner.py` | Core governance runner (56 checks) |
 | `verify.py` | Full verification entry point: governance + mutation checks |
-| `test_memory.py`, `test_rules.py`, `test_state.py`, `test_context.py`, `test_execution.py` | Governance test suite |
-| `test_mutations.py` | Mutation suite proving governance checks can fail |
+| `test_memory.py`, `test_rules.py`, `test_state.py`, `test_context.py`, `test_execution.py`, `test_v9_harness.py` | Governance test suite including 15 Golden Routing Evals |
+| `test_mutations.py` | Mutation suite (40 mutations) proving governance checks can fail |

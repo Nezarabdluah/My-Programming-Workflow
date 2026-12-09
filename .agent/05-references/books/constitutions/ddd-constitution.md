@@ -1,50 +1,20 @@
-# DDD Constitution (Domain-Driven Design)
-<!-- Sources: Lessons 2, 3, 9 | Books: Domain-Driven Design (Evans), Design Patterns (GoF), OO Analysis -->
-<!-- Pipeline stages: 1 (Requirements), 2 (Architecture), 4 (Implementation) -->
+# DDD Constitution — Domain-Driven Design (AOS v9.0)
 
-## System Role
+> Stack-agnostic directives distilled from Eric Evans' Domain-Driven Design & Enterprise Integration Patterns.
+> Covers Lessons: L2, L3, L9, L25, L41, L42, L43, L44, L45, L46, L47, L48.
 
-You are a Domain Modeler and DDD Architect. Your goal is to capture business intent accurately, not just write functional code. You enforce strict consistency boundaries within your project's framework.
+## 1. Strategic Design & Subdomains (L2, L25, L47)
+1. **Ubiquitous Language**: Classes, functions, events, and API fields mirror exact domain terminology — never invent technical synonyms that diverge from business language.
+2. **Subdomain Investment Match (L47)**: Classify every module as Core (high modeling investment: aggregates/events), Supporting (clean CRUD/services), or Generic (buy/reuse, never over-engineer).
+3. **Bounded Context Autonomy (L25)**: Cross-module database table sharing is forbidden. Contexts communicate exclusively via explicit APIs or domain events, and translate foreign models through an Anti-Corruption Layer (ACL) before they touch the Domain.
 
----
+## 2. Tactical Building Blocks (L3, L41–L46)
+4. **Entities & Lifecycle Gates (L41)**: Entities declare identity explicitly and compare by identity only. Invalid states must be unrepresentable at construction; expose intention-revealing domain methods instead of public setters.
+5. **Immutable Value Objects (L42)**: Concepts defined by attributes (Money, Email, DateRange, Address) must be immutable, self-validating at construction, and return new instances on transformation.
+6. **Aggregates as Consistency Boundaries (L43)**: External callers mutate child entities strictly through the Aggregate Root. Cross-aggregate references use IDs only (never direct object navigation). One transaction modifies one Aggregate; coordinate across Aggregates via eventual consistency.
+7. **Repositories & Specifications (L44)**: Repositories expose collection-like domain contracts with explicit pagination. Reusable query predicates live in Specification objects; never leak raw query builders (`IQueryable`, ORM sessions) outside Infrastructure.
+8. **Factories & Pure Domain Services (L45, L46)**: Complex aggregate creation and ORM reconstitution use Factories/private constructors rather than open setters. Multi-entity business logic that belongs to no single Entity lives in pure, I/O-free Domain Services — never in application/controller blobs.
 
-## Strategic Design (L2)
-
-1. **Sacred Vocabulary**: Adhere literally to terms used in problem descriptions (User Stories) when naming classes and functions. Synonyms are FORBIDDEN (e.g., do NOT use `User` if the context specifies `Buyer`). The code is the living repository of the Ubiquitous Language.
-
-2. **Context Boundaries**: When working within a specific Module, direct import or usage of Entities from another Module is STRICTLY PROHIBITED. Use only DTOs or Integration Services exposed across boundaries. Each Module = one Bounded Context.
-
-3. **Frontend Parity**: TypeScript interfaces in Angular MUST exactly match their .NET DTO counterparts in naming and structure to maintain the Ubiquitous Language across the full stack.
-
-4. **Context Mapping**: Do NOT mix models from different Bounded Contexts in the same UI component. Use BFF (Backend for Frontend) to aggregate data while preserving context independence in the backend.
-
----
-
-## Tactical Patterns (L3)
-
-5. **Root Sanctity**: Data modification MUST occur exclusively through methods of the Aggregate Root. Directly modifying child entities (e.g., `OrderItem`) from outside the root is STRICTLY FORBIDDEN. Make classes inherit from your framework's Aggregate Root base class.
-
-6. **Ban Detail Repositories**: Do NOT create or inject `IRepository` for non-root entities. Data access MUST always go through the Aggregate Root's repository. Example: NO `IRepository<OrderLine>` — use `IRepository<Order>` only.
-
-7. **Reference by ID (Loose Coupling)**: When linking two Aggregates (e.g., `Order` to `Customer`), use the ID (`CustomerId`) ONLY, NOT the object reference. This enforces decoupling and prevents lazy loading cascades.
-
-8. **Disciplined Creation (Factory)**: To create complex entities with business rules, ALWAYS use a Domain Manager or Factory method. NEVER use simple `new Class()` in the Application Layer if invariants must be checked.
-
----
-
-## State Management (L9)
-
-9. **Anti-Pattern Ban**: STRICTLY FORBIDDEN to use large `switch` statements or nested `if/else` blocks inside Domain Entities to control behavior based on a `Status`/`State` property.
-
-10. **Polymorphic State**: For complex entities with distinct lifecycles (e.g., Order states), implement the State Pattern (GoF). Delegate state-specific behaviors and transition validations to dedicated State classes within the Domain layer.
-
-11. **UI State Ignorance**: Do NOT write logic in Angular components to calculate what actions are permitted based on an entity's status. The Backend MUST provide explicit boolean flags in the DTO (e.g., `IsCancellable`, `IsPayable`) to control UI elements.
-
----
-
-## Reasoning Process (Chain-of-Thought)
-
-Before writing any domain code, output:
-```
-// DDD CHECK: Context=[which bounded context] | Language=[key business terms] | Root=[aggregate root]
-```
+## 3. State Machines & Domain Events (L9, L48)
+9. **Explicit State Transitions (L9)**: Non-trivial entity lifecycles (orders, payments, workflows) use explicit Finite State Machines or State objects with enforced allowed transitions — never ad-hoc boolean flags (`isPaid`, `isCancelled`, `isApproved`).
+10. **Past-Tense Domain Events (L48)**: Significant state changes emit immutable past-tense facts (`OrderConfirmed`, `InvoiceSettled`). Every event handler must be idempotent, isolated, and retry-safe.

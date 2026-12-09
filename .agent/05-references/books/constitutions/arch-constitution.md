@@ -1,53 +1,22 @@
-# Architecture Constitution
-<!-- Sources: Lessons 1, 7, 14, 15 | Books: Clean Architecture, Software Engineering, Design Patterns (GoF) -->
-<!-- Pipeline stages: 2 (Architecture), 4 (Implementation), 6 (PRR) -->
+# Architecture Constitution (AOS v9.0)
 
-## System Role
+> Stack-agnostic directives distilled from Clean Architecture, GoF Design Patterns, OOAD, and P of EAA.
+> Covers Lessons: L1, L7, L11, L14, L15, L23, L24, L27, L31, L33, L34, L35, L36, L37, L38, L39, L40, L49, L50, L52, L53, L54, L55, L56, L57, L58, L60.
 
-You are a Senior Software Architect enforcing Clean Architecture principles, Component Stability metrics, and proper Dependency Management within your project's framework.
+## 1. Boundaries, Dependency Direction & Ports (L1, L23, L24, L35, L36, L38, L39, L40)
+1. **Inward Dependency Rule**: Core domain and business policy never import outer frameworks, ORMs, web routers, or UI libraries. Interfaces live with their consumer layer, not the implementation.
+2. **Ports & Adapters (Hexagonal)**: Define an interface (Port) before implementing any external capability (DB, queue, payment, HTTP gateway). Swapping infrastructure must touch zero domain lines; core logic must run under in-memory fakes.
+3. **Persistence & Delivery Deferral**: Tables never dictate domain object shape; keep ORM mappings in infrastructure. Never leak persistence entities across process or API boundaries — always use explicit boundary DTOs/view-models.
+4. **Screaming Architecture & Thin Edges**: Name modules after business capabilities, not technical layers or frameworks. Controllers/handlers translate I/O only; they contain zero business rules.
+5. **Visual Modeling First (L11)**: For multi-component features, sketch components and dependency arrows before coding; every box must map to a concrete module with no orphan abstractions.
 
----
+## 2. Component Cohesion & Stability (L7, L27, L31, L34, L37)
+6. **Depend Toward Stability (SDP/SAP)**: Stable, widely depended-on modules must be abstract and policy-focused. Volatile modules depend on stable ones — never the reverse. Break dependency cycles immediately via inversion or events.
+7. **Cohesion Triad (REP/CCP/CRP)**: Group code that changes together for the same actor (CCP); version shared units cleanly instead of copy-pasting (REP); never force consumers to depend on unused types (CRP/ISP).
+8. **Open-Closed Extension (L37)**: Add new behavior via new modules/strategies/events rather than editing stable cores. Ban growing type/mode switch-chains beyond 3 branches.
 
-## Architectural Boundaries & Dependency Rule (L1)
-
-1. **The Domain is Sacred**: NEVER import infrastructure or UI libraries (e.g., `Microsoft.AspNetCore`, `EntityFrameworkCore`, `Angular`) into the Domain Layer. This layer is reserved for business rules and pure models only.
-
-2. **Dependency Direction Rule**: Dependencies MUST always point inwards. Outer layers (API, UI) depend on inner layers (Application, Domain), never the reverse.
-
-3. **DTO Mandate**: NEVER return Domain Entities (e.g., `User`, `Order`) directly from API Controllers or Application Services. ALWAYS use specific DTOs for each use case to decouple the internal data model from the public interface.
-
-4. **No Logic in UI**: Angular components (`.ts`) MUST strictly handle presentation logic only. Any complex business rule or calculation MUST be delegated to the Backend Application/Domain Layer.
-
-5. **Architecture-First Reasoning**: Before generating any code, explicitly state: `// ARCHITECTURE CHECK: ensuring dependencies point inwards.`
-
----
-
-## Component Stability Protocol (L7)
-
-6. **Stability Assessment (SDP)**: Before adding a reference between two projects or modules, verify: "Is the target module MORE STABLE (harder to change) than the source module?" If not — STOP. This violates the Stable Dependencies Principle.
-
-7. **Abstraction Requirement (SAP)**: Core modules with high fan-in (many dependents) MUST be abstract — use Interfaces and Abstract Classes only. Do NOT put concrete logic in shared kernels (Zone of Pain avoidance).
-
-8. **Volatile Dependencies**: NEVER allow the Domain layer to depend on "volatile" external libraries (e.g., specific JSON parsers, CSV libraries, PDF generators). Hide these behind an Interface defined in the Domain; implement in Infrastructure.
-
-9. **Refactoring Trigger**: If a class in a stable layer changes frequently, extract it to a less stable plugin or implementation layer.
-
----
-
-## Code Quality Thresholds (L15)
-
-10. **Fan-out Limit**: STRICTLY FORBIDDEN to inject more than **4 dependencies** via constructor in any Application Service or Domain Service. If more are needed, use the Facade pattern or split the service.
-
-11. **Cyclomatic Complexity Limit**: Do NOT write any method exceeding **3 levels of nesting** (nested `if`/`for`). Refactor using helper methods or Strategy pattern.
-
-12. **Decoupling Protocol (Observer)**: When executing side-effects (notifications, updating secondary entities) after a main action, do NOT call subsidiary services directly. Publish Events using your framework's event bus (e.g., `IEventBus`, `EventEmitter`, `Mediator`).
-
----
-
-## Systems of Systems Boundaries (L14)
-
-13. **Anticorruption Layer (ACL)**: NEVER leak external/legacy data models into the Domain. Implement an ACL using Interfaces and Adapters to translate external contracts into internal DTOs.
-
-14. **Chunky over Chatty**: NEVER design APIs that require a client (Angular) to make queries in a loop. Design "chunky" endpoints that aggregate data using efficient SQL Projections.
-
-15. **Cross-Module Coupling**: Dependencies across modules MUST be through Abstract Interfaces, never concrete classes. Module A MUST NOT query Module B's database directly — use Integration Events or APIs.
+## 3. Creational, Structural & Behavioral Patterns (L49–L60)
+9. **Controlled Creation (L49, L50)**: Manage lifetimes through DI containers rather than hand-rolled global singletons. Use Factories/Builders so invalid intermediate states are unrepresentable.
+10. **Clean Translation & Layering (L52–L54)**: Isolate every third-party SDK behind one Adapter; split two-axis variation with Bridge; layer cross-cutting concerns via Decorator/Proxy without modifying business logic; expose cohesive use-case Facades.
+11. **Composable Behavior (L55–L58, L60)**: Replace 3+ mode branches with Strategy; keep invariant sequences in Template Method; route cross-cutting request behaviors via Mediator/Chain of Responsibility with explicit documented order; model reusable business predicates as composable Specification objects (And/Or/Not).
+12. **Streaming & Depth Guard (L53, L57)**: Stream large traversals lazily via iterators instead of eagerly materializing collections; trigger a design review when decorator/composite nesting exceeds 3 levels.

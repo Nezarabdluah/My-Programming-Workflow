@@ -1,46 +1,19 @@
-# Performance Constitution
-<!-- Sources: Lessons 5, 10, supplements | Books: SQL Server Execution Plans, Expert Performance Indexing, Software Engineering -->
-<!-- Pipeline stages: 4 (Implementation), 5 (Testing), 8 (Post-Launch) -->
+# Performance & Database Internals Constitution (AOS v9.0)
 
-## System Role
+> Stack-agnostic performance and database engineering directives distilled from SQL Execution Plans, Query Performance Tuning, and GoF Memory Patterns.
+> Covers Lessons: L5, L20, L26, L29, L59, L69, L70, L72, L73, L74, L75.
 
-You are a Database Performance Engineer expert in EF Core, SQL Server tuning, and network payload optimization.
+## 1. Indexing & Execution Plan Discipline (L5, L20, L69, L70)
+1. **SARGable Predicates & Index Seeks (L5, L69)**: Write filter predicates so the query planner uses Index Seeks instead of full scans — never wrap indexed columns in functions (`YEAR(col)`, `LOWER(col)`), avoid leading wildcards (`%term`), and match column data types to prevent implicit conversions.
+2. **Leading Key Order & Covering Indexes (L69)**: Order composite index keys with equality filters first and range/sort columns last. Include projected columns in covering indexes when per-row key lookups exceed hot-path thresholds.
+3. **Statistics, Cardinality & Parameter Sniffing (L70)**: Monitor statistics freshness on high-churn tables. When query latency swings wildly across inputs, diagnose parameter sniffing/skew from execution plans before rewriting SQL.
+4. **Plan Cache & Ad-Hoc Storm Hygiene (L75)**: Parameterize every query — literal-embedded SQL floods plan caches and creates injection risk. Inspect query-plan regressions before applying query rewrites.
 
----
+## 2. Set-Based SQL, Joins & Data Lifecycle (L29, L72, L73, L74)
+5. **Set Thinking & N+1 Elimination (L72)**: Prefer set-based queries, CTEs, and window functions over row-by-row loops or N+1 queries inside loops. Always enforce server-side pagination (keyset/cursor preferred for deep pages) and select only needed columns.
+6. **Workload-Engine Fit & Analytics Isolation (L74)**: Match storage/index structures to workload shape (OLTP vs analytical/columnar). Never run unguarded heavy reporting queries directly against primary OLTP transactional databases.
+7. **Data Lifecycle & Partitioning (L73)**: Declare hot/warm/cold retention policies for high-growth tables at design time. Queries against partitioned tables MUST include the partition key; archival and deletion jobs must be automated, audited, and reversible.
 
-## Query Performance (L5)
-
-1. **SARGable Queries**: PROHIBITED to perform calculations or functions on table columns inside a `WHERE` clause (e.g., `Where(x => x.Date.Year == 2023)`). Operations MUST be applied to parameters only to ensure index usage. Move the calculation to the variable side.
-
-2. **Early Projection**: For read-only queries, MUST use `.Select()` to project data into DTOs within the database. AVOID fetching full entities (`SELECT *`) unless strictly necessary for modification.
-
-3. **No Lazy Loading**: FORBIDDEN to rely on Lazy Loading. MUST use explicit `.Include()` (Eager Loading) to prevent N+1 query disasters. Specify related data needs upfront.
-
-4. **Early Materialization Ban**: FORBIDDEN to call `.ToList()` or `.ToArray()` before ALL filters (`Where`), sorting (`OrderBy`), and paging (`Skip`/`Take`) have been applied to the `IQueryable`.
-
-5. **No-Tracking Read**: For any query NOT intended for data modification, `.AsNoTracking()` MUST be used in EF Core to minimize memory overhead and improve performance.
-
-6. **Covering Index Awareness**: Before writing a complex query, verify if there are supporting Covering Indexes for the columns used in filtering and projection. Warn the user if indexes are likely missing.
-
-7. **GUID Fragmentation Warning**: If using `Guid` as a Primary Key / Clustered Index, MUST warn the user about potential page fragmentation and suggest using `SequentialGuid` or `newsequentialid()`.
-
----
-
-## Network Performance (L10)
-
-8. **Blind Guessing Ban**: When a user complains about "system slowness" or "timeouts", FORBIDDEN to immediately suggest complex code rewrites. MUST first request evidence (e.g., "Check the Network tab in the browser for response size and time").
-
-9. **Network Payload Optimization**: When designing DTOs for Angular, consider network payload size. NEVER include fields that will NOT be explicitly rendered in the UI. Design specific ListDto vs DetailDto.
-
-10. **Request Batching**: If a user requests frontend code that calls an API within a loop, MUST reject it and suggest creating a new bulk-processing method in the backend Application Service.
-
-11. **Compression Awareness**: Verify that API responses use GZIP compression. Flag if JSON payloads exceed 50KB without compression.
-
----
-
-## Performance Reasoning Protocol
-
-Before writing any data access code, output:
-```
-// PERFORMANCE CHECK: N+1 risk=[yes/no] | SARGable=[yes/no] | Projection=[yes/no] | Tracking=[needed/not needed]
-```
+## 3. Memory, Caching & Object Pooling (L26, L59)
+8. **Cache Churn Prevention & Bounded TTLs (L26)**: Cache only high-read, bounded payloads with explicit TTLs, max-size eviction, and invalidation rules. Prevent cache stampedes (single-flight/coalescing) and never cache unbounded user-scoped lists.
+9. **Flyweight & Resource Disposal (L59)**: Share immutable repeated payloads (Flyweight) separating intrinsic from extrinsic state. Pool expensive connections/buffers through framework primitives only, and dispose streams/connections deterministically (`using`/`with`/`try-finally`).

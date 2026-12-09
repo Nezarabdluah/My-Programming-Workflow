@@ -1,4 +1,4 @@
-# Init Project — AOS v8.0.0-rc.1
+# Init Project — AOS v9.0.0
 
 > Manual/fallback initialization workflow.
 > **Default onboarding:** from the target project, run the public root `bootstrap.sh` or `bootstrap.ps1` one-command launcher documented in README.
@@ -35,10 +35,10 @@ Unknown agent infrastructure is a hard stop. Do not auto-delete, rename, merge, 
 
 Reusable runtime includes:
 - `01-core/`, `02-rules/`, `03-workflows/`
-- `05-references/`, `06-templates/`, `governance/`, `adr/`
+- `05-references/` (excluding raw 202KB archive by default), `06-templates/`, `governance/`, `adr/`, `hooks/`
 - `profiles/technology/`
 - `evidence/README.md`
-- `INDEX.md`, `AGENTS.md`, `VERSION`, supported root adapters
+- `INDEX.md`, `AGENTS.md`, `VERSION`, `aos.py`, `start.py`, supported root & nested adapters
 
 Fresh installation must not copy source-project state:
 - `04-memory/`
@@ -88,7 +88,7 @@ AOS-source-only README/release governance may be `SKIP_EXPECTED` in consumer pro
 Use the installed runtime version:
 
 ```yaml
-aos_version: 8.0.0-rc.1
+aos_version: 9.0.0
 last_sync: [today]
 source_path: [YOUR-LOCAL-AOS-PATH]
 ```

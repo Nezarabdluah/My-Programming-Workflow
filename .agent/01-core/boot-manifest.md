@@ -1,4 +1,4 @@
-# AOS v8.0.0-rc.1 — Boot Manifest
+# AOS v9.0.0 — Boot Manifest
 
 > Canonical runtime contract. Load this file plus canonical Boot Memory only.
 > Boot target: ≤150 lines.
@@ -52,9 +52,9 @@ Pipeline depth follows classification and actual project risk.
 ## Non-trivial execution gate
 For 🟡/🔴 work:
 1. Record classification, capabilities, affected areas, risk flags, approval provenance, and named checks in `task-contracts/current.json`.
-2. Run `python .agent/01-core/execution_gate.py`.
+2. Run `python .agent/01-core/execution_gate.py --brief` (or `python .agent/aos.py gate --brief`).
 3. `HUMAN_REQUIRED` → stop before implementation.
-4. `HUMAN_APPROVED` or `AUTO_EXECUTE` → proceed using only returned broker resources and named checks.
+4. `HUMAN_APPROVED` or `AUTO_EXECUTE` → proceed using only hydrated broker resources and named checks.
 5. Never trust unverified ADR/pattern text as provenance; if capability/profile/check resolution fails, fix executable contracts instead of guessing.
 🟢 work may skip a Task Contract when no extra context is required.
 
@@ -67,7 +67,7 @@ Heavy references are search/grep-first and never preload.
 
 ## Governance & evidence
 Before Done:
-1. Run named checks via `01-core/evidence_recorder.py`.
+1. Run `01-core/diff_gate.py` (`aos.py diff-check`) and named checks via `01-core/evidence_recorder.py`.
 2. `governance_verify` must run `governance/verify.py` (governance + mutations).
 3. PASS/FAIL derives from process exit code in `evidence/current.json`.
 4. Archive completed evidence with SHA-256 via `evidence_recorder.py --archive-current`; CI may publish history artifacts.

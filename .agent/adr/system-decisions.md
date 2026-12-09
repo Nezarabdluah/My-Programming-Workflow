@@ -26,3 +26,9 @@
 **Context:** Free-text approval and prose-only verification are not deterministic enough for governed execution.
 **Decision:** Use structured approval provenance plus executable Evidence Bundle semantics with PASS/FAIL derived from process exit code.
 **Consequences:** Approval and verification are auditable, machine-testable, and portable across consumer projects.
+
+## ADR-017: AOS v9.0 Harness — 114-Lesson Distillation, Context Hydration, Diff Gate, Runtime Hooks & Zero-Dep MCP
+**Status**: Approved
+**Context:** Earlier versions left 95 of 114 engineering book lessons unextracted inside a 202KB raw transcript, returned resource paths without budgeted hydration, lacked post-edit git diff enforcement and pre-tool runtime hooks, and duplicated adapter instructions across AI IDEs.
+**Decision:** Distill 100% of all 114 lessons into 10 stack-agnostic constitutions backed by a 1:1 traceability ledger (`knowledge-traceability.json`), upgrade Context Broker with budgeted anchor hydration (`--hydrate`/`--brief`), add Layer 2 deterministic enforcement (`diff_gate.py`, `pre_tool_guard.py`, `stop_gate.py`, OWASP 2025 + Agentic ASI01–ASI10 guardrails), unify tooling under `aos.py` + a zero-dependency stdio JSON-RPC 2.0 MCP server (`mcp_server.py`), and sync all 8 IDE adapters from a single generator (`adapter_sync.py`) while excluding the raw 202KB transcript from default consumer installs.
+**Consequences:** Zero lesson loss, bounded token usage, deterministic post-edit and pre-tool safety, zero adapter drift, and full backward compatibility for existing consumer projects.

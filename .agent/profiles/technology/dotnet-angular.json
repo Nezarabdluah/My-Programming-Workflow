@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "dotnet-angular",
+  "applies_when": ["dotnet", "csharp", "angular"],
+  "capabilities": ["architecture", "api", "database", "testing"],
+  "sensitive_paths": ["Migrations", "Auth", "Identity", "Program.cs", "appsettings.Production.json"],
+  "notes": [
+    "Keep Domain pure from EF Core/ASP.NET attributes, enforce optimistic concurrency tokens, and use boundary DTOs."
+  ]
+}

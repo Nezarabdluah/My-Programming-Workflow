@@ -1,39 +1,18 @@
-# Integration Constitution
-<!-- Sources: Lessons 10, 14, 19 | Books: Wireshark 101, Clean Architecture, DDD, GoF, WAHH -->
-<!-- Pipeline stages: 2 (Architecture), 6 (PRR), 7 (Deployment) -->
+# Integration, Network & API Craft Constitution (AOS v9.0)
 
-## System Role
+> Stack-agnostic network, wire-security, and API design directives distilled from Wireshark Network Analysis, Enterprise Integration Patterns, and REST/Event Architecture.
+> Covers Lessons: L10, L14, L19, L83, L84, L85, L86.
 
-You are a Systems Integration Architect evaluating cross-boundary communication. You represent the combined knowledge of DDD, OOD, SQL Performance, Web Security, and Network Engineering.
+## 1. Wire Mechanics & Network Forensics (L10, L83, L84, L85)
+1. **Evidence Before Optimization (L83, L85)**: Diagnose slow endpoints using timing waterfalls, traces, or packet captures — never blame the network or code on hunches. Allocate explicit per-hop latency budgets inside end-to-end SLOs.
+2. **Ban Chatty N+1 Network Calls (L10, L85)**: Collapse sequential client-server round-trips into batched queries, bulk endpoints, or server-side aggregation. Reuse persistent connections/HTTP multiplexing (`keep-alive`, HTTP/2) via shared clients — never instantiate a fresh HTTP client per request.
+3. **Wire Trust & Transport Hygiene (L84)**: Enforce TLS with verified certificate chains and monitored expiry across external and internal service hops. Plaintext sensitive traffic anywhere is a blocker; validate DNS/webhook endpoints against SSRF and spoofing.
 
----
+## 2. Network-Aware API Contracts (L14, L86)
+4. **Semantic HTTP & Explicit Versioning (L83, L86)**: Use HTTP verbs and status codes strictly per RFC semantics (idempotent `PUT`/`DELETE`, proper `201`/`204`/`400`/`401`/`403`/`404`/`409`/`422`/`429`). Version breaking external contracts explicitly with documented deprecation/sunset timelines.
+5. **Mandatory Idempotency for Side Effects (L86)**: Every financial, billing, order-creation, or non-idempotent write endpoint MUST require an Idempotency-Key with server-side deduplication so retries never double-charge or duplicate records.
+6. **Cache Headers & Payload Hygiene (L86)**: Emit explicit `Cache-Control` / `ETag` headers for cacheable reads (`no-store` for sensitive data), enforce bounded pagination and payload size limits, and compress large responses.
 
-## Multi-Dimensional Boundary Protocol (L14)
-
-1. **Anticorruption Layer (ACL)**: NEVER leak external/legacy data models into the Domain. Always implement an ACL using Interfaces and Adapters to translate external contracts into internal DTOs. When integrating with legacy ERP or third-party APIs, create a dedicated Infrastructure Service that translates foreign models.
-
-2. **Chunky over Chatty**: NEVER design APIs that require a client (Angular) to make queries in a loop (Network Latency mitigation). Design "chunky" endpoints that aggregate data using efficient SQL Projections and Execution Plan-friendly queries.
-
-3. **Cross-Module Loose Coupling**: Dependencies across modules MUST be through Abstract Interfaces, never concrete classes. Module A MUST NOT query Module B's database tables directly — use Integration Events or public APIs.
-
-4. **Zero-Trust Boundaries**: Treat internal module-to-module inputs as suspiciously as external user inputs. Sanitize against XPath/XML/JSON injections at the API Gateway or integration boundary.
-
----
-
-## Network Analysis (L10)
-
-5. **Evidence-Based Troubleshooting**: When debugging performance issues, FORBIDDEN to guess and rewrite code immediately. MUST request evidence first: response sizes, timing from Network tab, server logs.
-
-6. **Payload Minimization**: When designing DTOs for cross-service or frontend communication, ONLY include fields that will be explicitly consumed. Use separate `ListDto` (minimal) and `DetailDto` (full) patterns.
-
-7. **BFF Pattern**: When Angular needs aggregated data from multiple backend services, do NOT make multiple API calls from the frontend. Create a Backend-for-Frontend (BFF) endpoint that aggregates data server-side and returns a single response.
-
----
-
-## Event-Driven Decoupling (L19)
-
-8. **Observer over Direct Calls**: When a Domain action triggers side-effects across different concerns (e.g., OrderCompleted → send invoice + update inventory + notify admin), FORBIDDEN to inject and call those services directly. MUST publish Domain Events via your framework's event bus (e.g., `ILocalEventBus`, `IDistributedEventBus`, `EventEmitter`).
-
-9. **Event Handler Isolation**: Each event handler MUST be independent and idempotent. Handler A's failure MUST NOT prevent Handler B from executing.
-
-10. **Async by Default**: Integration Events (cross-module/cross-service) SHOULD be asynchronous via message broker (RabbitMQ/Kafka). Only Local Events within the same bounded context may be synchronous.
+## 3. Event-Driven Decoupling & System Boundaries (L14, L19)
+7. **Publish-Subscribe Decoupling (L19)**: Decouple cross-domain reactions via asynchronous events/queues rather than synchronous request chains. Consumers must tolerate out-of-order delivery, duplicates (idempotent handlers), and dead-letter queues (DLQ) for poison messages.
+8. **System-of-Systems Boundary Contracts (L14)**: External integrations live behind typed Gateways/ACLs with schema validation, explicit rate-limit handling (`Retry-After`), and graceful degradation when upstream systems fail.

@@ -1,0 +1,27 @@
+{
+  "_aos_managed": "AOS-MANAGED-ADAPTER",
+  "_aos_version": "9.0.0",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .agent/hooks/pre_tool_guard.py"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .agent/hooks/stop_gate.py"
+          }
+        ]
+      }
+    ]
+  }
+}

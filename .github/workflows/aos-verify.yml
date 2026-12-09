@@ -28,6 +28,12 @@ jobs:
       - name: Evaluate execution gate
         run: python .agent/01-core/execution_gate.py
 
+      - name: Verify adapter sync (zero drift)
+        run: python .agent/aos.py sync --check
+
+      - name: Run AOS Doctor health check
+        run: python .agent/aos.py doctor
+
       - name: Record compile evidence
         run: python .agent/01-core/evidence_recorder.py --check governance_compile
 

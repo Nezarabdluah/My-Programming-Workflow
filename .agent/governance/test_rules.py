@@ -1,4 +1,4 @@
-"""AOS Governance — Rule Tests (v8.0.0-rc.1)
+"""AOS Governance — Rule Tests (v9.0.0)
 
 GOV-T06: Canonical boot contract links to task rules
 GOV-T07: REF citation validity (project-agnostic source discovery)
@@ -231,7 +231,7 @@ def test_gov_t10_decision_consistency():
     )
 
 def test_gov_t36_public_contract_sync():
-    """GOV-T36: README public contract must match the current v8 runtime."""
+    """GOV-T36: README public contract must match the current v9 runtime."""
     if not _is_aos_source_repo():
         return SKIP_EXPECTED, "test_gov_t36_public_contract_sync: AOS-source-only check."
 
@@ -246,10 +246,13 @@ def test_gov_t36_public_contract_sync():
         "context_broker.py",
         "evidence_recorder.py",
         "approval-registry.json",
+        "aos.py",
+        "diff_gate.py",
+        "mcp_server.py",
         "Task Contract",
         "Evidence History",
-        "46 governance checks",
-        "33/33 mutation",
+        "56 governance checks",
+        "40/40 mutation",
     ]
     forbidden = [
         "Nothing is optional",
@@ -274,7 +277,7 @@ def test_gov_t36_public_contract_sync():
             + ", ".join(stale)
         )
 
-    return PASS, "GOV-T36: README matches the current v8 public runtime contract."
+    return PASS, "GOV-T36: README matches the current v9 public runtime contract."
 
 
 def test_gov_t38_release_contract_entrypoints():
@@ -381,12 +384,12 @@ def test_gov_t40_version_consistency():
         ".agent/03-workflows/start-session.md": label,
         ".agent/05-references/books/00-master-index.md": label,
         ".agent/governance/runner.py": label,
-        ".agent/04-memory/project-context.md": label,
-        ".agent/04-memory/active-tasks.md": label,
-        ".agent/04-memory/learned-mistakes.md": label,
     }
     if _is_aos_source_repo():
         required["README.md"] = label
+        required[".agent/04-memory/project-context.md"] = label
+        required[".agent/04-memory/active-tasks.md"] = label
+        required[".agent/04-memory/learned-mistakes.md"] = label
 
     problems = []
     for rel, marker in required.items():
@@ -479,7 +482,7 @@ def test_gov_t41_readme_complete_capability_map():
         "🟦 TASK",
         "🔎 1. PREFLIGHT",
         "🟦 INTAKE",
-        "🤖 AOS v8",
+        "🤖 AOS v9",
         "🟦 NAMED CHECK",
     ]
 

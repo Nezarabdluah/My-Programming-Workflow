@@ -1,29 +1,28 @@
-# Active Tasks — AOS v8.0.0-rc.1
+# Active Tasks — AOS v9.0.0
 
-## T035 — Zero-Setup One-Command Bootstrap 🔴
+## T036 — AOS v9.0 Harness, 114-Lesson Distillation & Runtime Guardrails 🔴
 - **State:** Done
-- **Approval:** explicit Navigator approval to make onboarding truly one-command.
+- **Approval:** explicit Navigator approval of the v9.0.0 implementation plan.
 
 ### State History
 Draft → Clarify → Approved → Planning → Ready → Executing → Validating → Done
 
 ### Acceptance Criteria
-- README starts with one copy-paste command per supported shell, run from the consumer project.
-- Remote launchers use a temporary source checkout and delegate all target writes to `bootstrap.py`.
-- Foreign agent infrastructure still blocks before any target write.
-- Existing AOS safe-upgrade preservation remains unchanged.
-- Launcher smoke coverage runs in CI for Bash and PowerShell.
-- Internal phases remain documentation, not user setup steps.
-- Boot remains ≤150.
+- All 114 distilled book lessons trace 1:1 into 10 wired Stack-Agnostic Constitutions with zero loss.
+- Context Broker supports budgeted anchor hydration (`--hydrate`, `--brief`) with deduplication.
+- Layer 2 enforcement includes `diff_gate.py` (scope, OWASP ASI06, secrets) and pre-tool/stop hooks.
+- Unified CLI (`aos.py`), zero-dep MCP server (`mcp_server.py`), Doctor, Codebase Mapper, and Living Memory Manager are operational.
+- All 8 AI adapters stay synced via `adapter_sync.py` with zero drift; 56 governance checks + 40/40 mutations pass.
+- Boot stays ≤150 lines; default consumer installs exclude the 202KB raw book archive.
 
 ### Plan
-- [x] Add root Bash and PowerShell launchers with temporary cleanup.
-- [x] Make current-directory bootstrap the primary README UX.
-- [x] Add deterministic governance/mutation/smoke coverage.
-- [x] Run full verification and CI before Done.
+- [x] Distill Lessons 1–114 into 10 constitutions + `knowledge-traceability.json`.
+- [x] Build Context Hydrator, Diff Gate, runtime hooks, adapter sync, CLI, MCP, Doctor, and 5 Tech Profiles.
+- [x] Add `GOV-T47`..`GOV-T56` (15 Golden Routing Evals) + 7 new mutations.
+- [x] Bump version to `9.0.0`, update docs/CI, and pass full verification.
 
 ### Evidence
-Run `35448532787`: governance PASS, Ubuntu Bash launcher PASS, Windows PowerShell launcher PASS.
+Local full verification green: 56 governance checks, 40/40 mutations detected, Doctor HEALTHY, bootstrap smoke PASS.
 
 ### Next
-Pin public launcher commands to an immutable release reference when the RC tag is created.
+Expand Golden Routing Evals as new Technology Profiles and domain capabilities are added.

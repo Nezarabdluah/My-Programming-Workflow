@@ -1,7 +1,7 @@
-# AOS Lifecycle Resource Index — v8.0.0-rc.1
-<!-- Maps available AOS resources to lifecycle stages. -->
-<!-- ADR-007: this is an index, not an unconditional loader. -->
-<!-- Legacy MUST/SHOULD/IF labels are migration metadata until Context Broker replaces them. -->
+# AOS Lifecycle Resource Index — v9.0.0
+<!-- Maps available AOS resources (10 constitutions covering 114/114 lessons) to lifecycle stages. -->
+<!-- ADR-007 / ADR-017: this is an index, not an unconditional loader; Context Hydrator selects resources under budget. -->
+<!-- Legacy MUST/SHOULD/IF labels are descriptive migration metadata only. -->
 
 ---
 

@@ -1,4 +1,4 @@
-"""AOS Governance Runner — v8.0.0-rc.1
+"""AOS Governance Runner — v9.0.0
 
 Runs all governance tests and produces structured results.
 Supports 5 official result statuses per ADR-006/v8 plan:
@@ -29,7 +29,7 @@ SKIP_EXPECTED = "SKIP_EXPECTED"       # check not applicable with evidence
 SKIP_UNSUPPORTED = "SKIP_UNSUPPORTED" # environment cannot run check
 ERROR = "ERROR"                        # checker itself crashed
 
-TEST_MODULES = ["test_state", "test_rules", "test_memory", "test_context", "test_execution"]
+TEST_MODULES = ["test_state", "test_rules", "test_memory", "test_context", "test_execution", "test_v9_harness"]
 
 ICONS = {
     PASS: "✅",
@@ -49,7 +49,7 @@ def run_all_tests(json_output=False):
     now = datetime.now(timezone.utc).isoformat()
 
     if not json_output:
-        print("🔍 [AOS v8.0.0-rc.1] Running governance tests...")
+        print("🔍 [AOS v9.0.0] Running governance tests...")
         print("=" * 60)
 
     for module_name in TEST_MODULES:

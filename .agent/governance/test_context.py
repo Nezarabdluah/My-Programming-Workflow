@@ -64,7 +64,13 @@ def test_gov_t13_profile_gate():
         "capabilities": ["full-stack-vertical"],
     }
 
-    result = broker.resolve_context(task, project, context_map)
+    project_without_profile = dict(project)
+    project_without_profile["technology_profiles"] = [
+        p for p in project.get("technology_profiles", [])
+        if p != "full-stack-web"
+    ]
+
+    result = broker.resolve_context(task, project_without_profile, context_map)
     paths = {resource["path"] for resource in result["resources"]}
     vertical = ".agent/02-rules/vertical-slice-governance.md"
 
@@ -73,9 +79,9 @@ def test_gov_t13_profile_gate():
     if not result["skipped"]:
         return FAIL, "GOV-T13: broker did not record profile-gated skip."
 
-    project_with_profile = dict(project)
+    project_with_profile = dict(project_without_profile)
     project_with_profile["technology_profiles"] = list(
-        project.get("technology_profiles", [])
+        project_without_profile.get("technology_profiles", [])
     ) + ["full-stack-web"]
     activated = broker.resolve_context(task, project_with_profile, context_map)
     active_paths = {resource["path"] for resource in activated["resources"]}

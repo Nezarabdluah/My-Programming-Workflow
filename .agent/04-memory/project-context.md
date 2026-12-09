@@ -1,9 +1,9 @@
-# Project Context — AOS v8.0.0-rc.1
-- **Phase:** Zero-Setup Consumer Onboarding
-- **Task:** T035 — Done
+# Project Context — AOS v9.0.0
+- **Phase:** v9.0 Harness & Complete Knowledge Distillation
+- **Task:** T036 — Done
 
 ## Current
-Zero-setup onboarding is implemented and validated on Linux and Windows; the README starts with one command per shell and target writes remain behind governed preflight.
+All 114 book lessons are distilled 1:1 into 10 stack-agnostic constitutions with budgeted Context Hydration, Diff Gate, runtime pre-tool/stop hooks, unified CLI (`aos.py`), zero-dep MCP server, and 56 governance checks + 40/40 mutations.
 
 ## Next
-Pin public launchers to an immutable release reference during RC release preparation.
+Validate consumer adoption across multi-stack repositories and refine Technology Profiles from real-world usage.

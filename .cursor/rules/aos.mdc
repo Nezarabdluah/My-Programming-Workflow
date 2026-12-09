@@ -1,0 +1,10 @@
+---
+description: AOS v9.0.0 canonical operating contract and governance harness
+alwaysApply: true
+---
+<!-- AOS-MANAGED-ADAPTER -->
+# AOS v9.0.0 — Cursor Rule Adapter
+
+Read `.agent/01-core/boot-manifest.md` and the canonical Boot Memory files first.
+Do not preload INDEX, workflows, rules, profiles, or references unconditionally.
+For medium/sensitive tasks, run `python .agent/aos.py gate --brief` before editing, `python .agent/aos.py diff-check` on changed files, and `python .agent/01-core/evidence_recorder.py --check <name>` before Done.

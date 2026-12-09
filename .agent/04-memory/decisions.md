@@ -1,4 +1,4 @@
-# Architectural & Design Decision Log — AOS v8.0.0-rc.1
+# Architectural & Design Decision Log — AOS v9.0.0
 
 > **Contract**: updated whenever a critical architectural decision is made or amended. Records decisions, alternatives, and consequences.
 
@@ -333,3 +333,26 @@
   * **Usability**: onboarding starts in the user's project with one command.
   * **Maintainability**: shell launchers stay thin; Python remains the installation source of truth.
   * **Security**: target writes remain behind preflight; immutable release pinning is required for the final release UX.
+
+
+---
+
+## ADR-017: AOS v9.0 Harness — 114-Lesson Distillation, Budgeted Context Hydration, Diff Gate, Runtime Hooks & Zero-Dep MCP
+* **Date**: 2026-12-07
+* **Status**: Approved (Navigator approved the v9.0.0 implementation plan)
+* **Context & problem**:
+  AOS v8 established a strong deterministic governance core, but 95 of 114 distilled book lessons remained unextracted inside a 202KB raw transcript, Context Broker returned resource paths without budgeted hydration, there was no post-edit git diff gate or deterministic pre-tool runtime hook layer, and IDE adapters were maintained separately.
+* **Approved decision**:
+  (1) Distill 100% of Lessons 1–114 into 10 stack-agnostic constitutions backed by a 1:1 `knowledge-traceability.json` ledger, while keeping the raw archive in the source repo and excluding it from default consumer installs.
+  (2) Upgrade Context Broker to support budgeted anchor hydration (`--hydrate`, `--brief`) with priority ordering and deduplication.
+  (3) Add Layer 2 runtime enforcement: `diff_gate.py` (scope drift, undeclared risks, OWASP ASI06 governance self-modification guard, OWASP A03 dependency alerts, secret scanner) plus `pre_tool_guard.py` and `stop_gate.py`.
+  (4) Provide a unified zero-dependency CLI (`aos.py`), stdio JSON-RPC 2.0 MCP server (`mcp_server.py`), self-diagnostics (`doctor.py`), `codebase_mapper.py`, Living Memory manager (`memory_manager.py`), single-source adapter sync (`adapter_sync.py`), and 5 new Technology Profiles.
+  (5) Expand governance to 56 checks (including 15 Golden Routing Evals) and 40 mutation tests without breaking existing consumer directory layouts.
+* **Rejected alternatives and why**:
+  1. Renaming `.agent/01-core..06-templates` to a brand-new folder layout ← rejected: cosmetic churn that breaks consumer upgrades and historical references.
+  2. Discarding the raw 202KB books file ← rejected: violates Learned Mistake #01 and risks losing deep engineering provenance.
+  3. Adding third-party Python dependencies for MCP/CLI ← rejected: breaks AOS's zero-dependency portability guarantee.
+* **Technical consequences**:
+  * **Performance**: bounded hydrated Mission Briefs cut token waste and exclude 202KB bloat from consumer repos.
+  * **Maintainability**: single-source adapter sync eliminates multi-IDE drift; 1:1 traceability prevents knowledge loss.
+  * **Security**: OWASP 2025 + OWASP Agentic Top 10 (ASI01–ASI10) enforced at both pre-tool and post-edit diff boundaries.
