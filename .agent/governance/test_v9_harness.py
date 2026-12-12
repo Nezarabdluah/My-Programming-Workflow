@@ -266,6 +266,7 @@ def test_gov_t55_golden_routing_evals_15_scenarios():
         ("ci-workflow", {"classification": "medium", "capabilities": [], "affected_areas": [".github/workflows/ci.yml"], "risk": {}}, [], ".agent/03-workflows/master-pipeline/stage-7-deployment.md"),
         ("data-migration", {"classification": "sensitive", "capabilities": [], "risk": {"data_migration": True}}, [], ".agent/05-references/books/constitutions/resilience-constitution.md"),
         ("new-architecture", {"classification": "sensitive", "capabilities": [], "risk": {"new_architecture": True}}, [], ".agent/05-references/books/constitutions/ddd-constitution.md"),
+        ("multi-role-audit", {"classification": "sensitive", "capabilities": ["agent-reasoning"], "risk": {}}, [], ".agent/03-workflows/multi-role-delivery.md"),
     ]
 
     failures = []
@@ -280,7 +281,7 @@ def test_gov_t55_golden_routing_evals_15_scenarios():
 
     if failures:
         return FAIL, f"GOV-T55: Golden Routing Eval failures: {'; '.join(failures)}"
-    return PASS, f"GOV-T55: all {len(scenarios)}/15 Golden Routing Eval scenarios passed."
+    return PASS, f"GOV-T55: all {len(scenarios)}/{len(scenarios)} Golden Routing Eval scenarios passed."
 
 
 def test_gov_t56_consumer_install_excludes_raw_archive():
@@ -298,6 +299,7 @@ def test_gov_t56_consumer_install_excludes_raw_archive():
         for required in (
             ".agent/aos.py",
             ".agent/hooks/pre_tool_guard.py",
+            ".agent/03-workflows/multi-role-delivery.md",
             ".agent/05-references/books/constitutions/refactoring-legacy-constitution.md",
             ".windsurfrules",
             ".cursor/rules/aos.mdc",
@@ -307,3 +309,95 @@ def test_gov_t56_consumer_install_excludes_raw_archive():
                 return FAIL, f"GOV-T56: consumer install missing {required}"
 
     return PASS, "GOV-T56: consumer install bundles v9 runtime/hooks/10 constitutions and excludes raw archive."
+
+
+def test_gov_t57_methodology_and_role_separation_wired():
+    """GOV-T57: Multi-Role Delivery, Engineering Candor, ~60% Context Advisory, and Optional UI Annex are present, wired, and not starved on sensitive tasks."""
+    workflow_path = Path(".agent/03-workflows/multi-role-delivery.md")
+    collab_path = Path(".agent/01-core/collaboration-rules.md")
+    budget_path = Path(".agent/01-core/token-budget.md")
+    ux_path = Path(".agent/03-workflows/improve-user-experience.md")
+    cmap_path = Path(".agent/01-core/context-map.json")
+
+    for req_path in (workflow_path, collab_path, budget_path, ux_path, cmap_path):
+        if not req_path.exists():
+            return FAIL, f"GOV-T57: missing required methodology asset {req_path}"
+
+    workflow_text = workflow_path.read_text(encoding="utf-8")
+    for marker in ("Independent Auditor", "P0", "P1", "P2", "pre-release", "single-writer-per-file"):
+        if marker not in workflow_text:
+            return FAIL, f"GOV-T57: multi-role-delivery.md missing required marker '{marker}'."
+
+    collab_text = collab_path.read_text(encoding="utf-8")
+    for marker in ("Benchmark-First", "Engineering Candor", "Institutional Regression Loop", "Scout / Assistant"):
+        if marker not in collab_text:
+            return FAIL, f"GOV-T57: collaboration-rules.md missing required marker '{marker}'."
+
+    budget_text = budget_path.read_text(encoding="utf-8")
+    if "60%" not in budget_text or "Proactive Context-Health Advisory" not in budget_text:
+        return FAIL, "GOV-T57: token-budget.md missing proactive ~60% context-health advisory."
+
+    ux_text = ux_path.read_text(encoding="utf-8")
+    if "Optional Product & UX Craftsmanship Annex" not in ux_text or "Progressive Disclosure" not in ux_text:
+        return FAIL, "GOV-T57: improve-user-experience.md missing optional 8-principle UI annex."
+
+    cmap = json.loads(cmap_path.read_text(encoding="utf-8"))
+    wired = {
+        r.get("path")
+        for cap in cmap.get("capabilities", {}).values()
+        for r in cap.get("resources", [])
+    }
+    if ".agent/03-workflows/multi-role-delivery.md" not in wired:
+        return FAIL, "GOV-T57: .agent/03-workflows/multi-role-delivery.md is not wired in context-map.json."
+
+    # Verify non-starvation: sensitive security+architecture task still hydrates agent-reasoning-constitution & collaboration-rules
+    broker = _load(".agent/01-core/context_broker.py", "aos_t57_broker")
+    project = json.loads(Path(".agent/profiles/project.json").read_text(encoding="utf-8"))
+    sensitive_task = {
+        "task_id": "t57-non-starvation",
+        "classification": "sensitive",
+        "capabilities": ["architecture", "security", "testing"],
+        "affected_areas": [],
+        "risk": {"new_architecture": True, "security_boundary": True},
+    }
+    hydrated = broker.hydrate_context(sensitive_task, project, cmap, root=Path("."))
+    hydrated_paths = {s["path"] for s in hydrated.get("hydrated_sources", [])}
+    for must_hydrate in (
+        ".agent/05-references/books/constitutions/agent-reasoning-constitution.md",
+        ".agent/01-core/collaboration-rules.md",
+    ):
+        if must_hydrate not in hydrated_paths:
+            return FAIL, f"GOV-T57: {must_hydrate} was starved out of sensitive task hydration."
+
+    return PASS, "GOV-T57: Multi-Role Delivery, Engineering Candor, ~60% Context Advisory, and Optional UI Annex verified, wired, and hydrated."
+
+
+def test_gov_t58_normative_rules_model_neutral():
+    """GOV-T58: Normative .agent/ rules, workflows, and constitutions remain strictly free of hardcoded AI model names."""
+    import re
+
+    forbidden_pattern = re.compile(
+        r"\b(gpt-\d[a-z0-9.-]*|claude-\d[a-z0-9.-]*|sonnet|opus|haiku|gemini-\d[a-z0-9.-]*|o[134]-(?:mini|pro)|deepseek-[rv]\d|llama-\d|mistral-\d|qwen-\d)\b",
+        re.IGNORECASE,
+    )
+    scan_dirs = [
+        Path(".agent/01-core"),
+        Path(".agent/02-rules"),
+        Path(".agent/03-workflows"),
+        Path(".agent/05-references/books/constitutions"),
+    ]
+    violations = []
+    for directory in scan_dirs:
+        if not directory.exists():
+            continue
+        for md_file in sorted(directory.rglob("*.md")):
+            text = md_file.read_text(encoding="utf-8", errors="ignore")
+            matches = sorted(set(m.group(0) for m in forbidden_pattern.finditer(text)))
+            if matches:
+                violations.append(f"{md_file.as_posix()} ({', '.join(matches)})")
+
+    if violations:
+        return FAIL, f"GOV-T58: hardcoded AI model name(s) detected in normative rules: {'; '.join(violations[:5])}"
+
+    return PASS, "GOV-T58: All normative core/rules/workflows/constitutions are strictly model-neutral."
+

@@ -114,9 +114,13 @@ def search_knowledge(query: str, *, max_hits: int = 8, root: Path = ROOT) -> dic
     if not needle:
         return {"query": query, "hits": []}
     search_paths = list((root / ".agent/05-references/books/constitutions").glob("*.md"))
-    ref_file = root / ".agent/05-references/engineering-rules-catalog-REF.md"
-    if ref_file.exists():
-        search_paths.append(ref_file)
+    for extra in (
+        root / ".agent/05-references/engineering-rules-catalog-REF.md",
+        root / ".agent/01-core/collaboration-rules.md",
+        root / ".agent/03-workflows/multi-role-delivery.md",
+    ):
+        if extra.exists():
+            search_paths.append(extra)
 
     hits: list[dict] = []
     for path in sorted(search_paths):

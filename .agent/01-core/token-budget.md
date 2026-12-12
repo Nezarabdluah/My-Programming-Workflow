@@ -45,10 +45,17 @@ Suggested expansion budgets from the boot contract:
 These are budgets, not targets.
 
 ## Efficiency Rules
-1. Search before broad reading.
+1. Search before broad reading: prefer `git diff` and targeted `grep` over loading whole large files into context.
 2. Prefer relevant line ranges/functions over whole-file reads.
-3. Do not dump the repository into context.
-4. Do not load a complete knowledge bundle by default.
-5. Summarize durable progress into memory before a tool/session handoff.
-6. When context pressure becomes material, preserve state and reduce loaded context rather than continuing blindly.
-7. Never sacrifice correctness/security merely to hit a token target.
+3. Delegate wide multi-axis codebase scans to read-only subagents that return concise summaries only.
+4. Do not dump the repository or a complete knowledge bundle into context by default.
+5. Resume sessions immediately from the Live Status Log (`active-tasks.md` / `project-context.md`) and `git log` rather than retelling history.
+6. For UI projects, verify layout and spacing with programmatic/computed metrics whenever possible instead of stacking dozens of screenshots in context.
+7. Never sacrifice correctness or security merely to hit a token target.
+
+## Proactive Context-Health Advisory (~60% Rule)
+At the end of every completed task/batch, or whenever estimated context usage approaches **~60%**, proactively emit a short structured advisory stating:
+- **Recommended Action**: `Continue in current session` | `Compact / summarize context` | `Open a new clean session` (mandatory when switching from Implementer to Independent Auditor).
+- **Next Role & Reasoning Effort Tier**: abstract role (`Architect / Manager`, `Implementer`, `Independent Auditor`, `Scout / Assistant`) and tier (`Low` / `Medium` / `High`) — never hardcode AI model names.
+- **Ready-to-Copy Handoff Prompt**: concise starting prompt anchored to the Live Status Log and active task spec whenever a fresh session is recommended.
+

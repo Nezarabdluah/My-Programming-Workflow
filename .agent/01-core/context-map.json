@@ -360,15 +360,25 @@
       "catalog_label": "Deployment / rollback"
     },
     "agent-reasoning": {
-      "priority": 3,
+      "priority": 2,
       "resources": [
         {
           "path": ".agent/05-references/books/constitutions/agent-reasoning-constitution.md",
           "kind": "constitution",
           "mode": "load"
+        },
+        {
+          "path": ".agent/03-workflows/multi-role-delivery.md",
+          "kind": "workflow",
+          "mode": "load"
+        },
+        {
+          "path": ".agent/01-core/collaboration-rules.md",
+          "kind": "rule",
+          "mode": "load"
         }
       ],
-      "catalog_label": "Agent reasoning / red-team / subagent safety"
+      "catalog_label": "Agent reasoning / multi-role delivery / independent audit / subagent safety"
     }
   },
   "risk_capability_map": {

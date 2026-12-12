@@ -20,7 +20,7 @@
 | `session-prompt.md` | Deprecated compatibility shim that redirects older integrations to boot-manifest |
 | `task-classification.md` | 🟢/🟡/🔴 classification indicators, keywords, scope, and the Zero-Trust escalation rule |
 | `token-budget.md` | Supplemental selective-loading guidance; boot limits are defined by boot-manifest/governance |
-| `collaboration-rules.md` | Pair-programming protocol: Driver/Navigator roles, step & proof, stop gates, response structure |
+| `collaboration-rules.md` | Multi-role engineering protocol: Six Pillars, model-neutral 5-Role Matrix, Engineering Candor, Institutional Regression Loop, Safety Guardrails |
 | `context-map.json` | Executable v2 capability→resource map (16 capabilities, priorities, line budgets, risk→capability derivation) |
 | `context_broker.py` | Deterministic resolver + budgeted Context Hydrator (`--hydrate`, `--brief`) with anchor extraction & deduplication |
 | `approval-policy.json` | Executable hard-stop/provenance approval policy |
@@ -72,7 +72,8 @@
 | `create-backend-module.md` | Full backend module guide (Domain → Application → Infrastructure → API → Tests) |
 | `create-frontend-module.md` | Frontend component/screen guide and independence rules |
 | `debug-common-errors.md` | Evidence-first error diagnosis with root-cause search and common error patterns |
-| `improve-user-experience.md` | UI/UX review and improvement workflow (interaction, visual, accessibility) |
+| `improve-user-experience.md` | UI/UX review workflow + optional 8-principle Product & UX Craftsmanship Annex (UI projects only) |
+| `multi-role-delivery.md` | Stack-agnostic, model-neutral 7-step delivery lifecycle & Independent Auditor Gate (`P0/P1/P2`, single-writer-per-file, rollback checkpoints) |
 | `knowledge-bootstrapping.md` | Knowledge exploitation for existing projects: codebase map, test automation, DevOps hooks |
 | `qa-strategy.md` | **QA strategy**: test pyramid, strategy selection by classification, test plan template, quality gate criteria |
 | `production-readiness.md` | **PRR scorecard**: 10-dimension production readiness assessment with graduated scoring |
@@ -126,12 +127,12 @@
 | File | Description |
 |------|-------------|
 | `adr-template.md` | ADR template (context, decision, rejected alternatives, consequences) |
-| `system-decisions.md` | Bundled runtime ADRs (ADR-006 through ADR-017) |
+| `system-decisions.md` | Bundled runtime ADRs (ADR-006 through ADR-018) |
 
 ## ⚙️ governance/ — Deterministic Enforcement (Python)
 | File | Description |
 |------|-------------|
-| `runner.py` | Core governance runner (56 checks) |
+| `runner.py` | Core governance runner (58 checks) |
 | `verify.py` | Full verification entry point: governance + mutation checks |
-| `test_memory.py`, `test_rules.py`, `test_state.py`, `test_context.py`, `test_execution.py`, `test_v9_harness.py` | Governance test suite including 15 Golden Routing Evals |
-| `test_mutations.py` | Mutation suite (40 mutations) proving governance checks can fail |
+| `test_memory.py`, `test_rules.py`, `test_state.py`, `test_context.py`, `test_execution.py`, `test_v9_harness.py` | Governance test suite including Golden Routing Evals |
+| `test_mutations.py` | Mutation suite (42 mutations) proving governance checks can fail |

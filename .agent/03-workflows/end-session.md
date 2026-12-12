@@ -47,23 +47,25 @@ Record:
 
 A failed hard gate blocks a clean closeout. SKIP is not PASS.
 
-## 3. Handoff summary
+## 3. Handoff summary & proactive context advisory
 
-For tool-to-tool handoff, provide:
-- project/task
-- exact stopping point
-- current task state
-- next action
-- material decisions/risks
-- verification evidence available
+Apply the rule **"unrecorded equals undone"**: before closing or handing off, verify that recorded evidence matches live `git status` and `git log`.
+
+For tool-to-tool or session-to-session handoff, emit a concise advisory specifying:
+- **Session Action**: `Continue` | `Compact` | `Open New Clean Session` (required before Independent Audit or near ~60% context load)
+- **Next Role & Effort Tier**: abstract role + `Low` / `Medium` / `High` (never hardcode AI model names)
+- **State Anchor**: project/task, exact stopping point, commit SHA(s), and verified test counts
+- **Next Action**: single concrete next step (plus a ready-to-copy kickoff prompt when opening a clean session)
+- **Material Risks / Decisions**: open blockers or newly recorded ADRs/mistakes
 
 ## 4. Final report
 
 Report only:
 - completed work
 - remaining work
-- new decisions/mistakes
-- verification status
+- new decisions/mistakes (plus regression tests added for fixed defects)
+- verification status (actual commands and exit status — no skipped tests or disabled lint)
 - memory update status
 
 Do not claim full compliance when required checks were not executed.
+

@@ -117,6 +117,27 @@ def run_doctor(root: Path = ROOT) -> dict:
                 "message": f"Missing runtime enforcement hook: {hook}",
             })
 
+    # 6. Model-neutrality check across normative rules
+    import re
+
+    model_pattern = re.compile(
+        r"\b(gpt-\d[a-z0-9.-]*|claude-\d[a-z0-9.-]*|sonnet|opus|haiku|gemini-\d[a-z0-9.-]*|o[134]-(?:mini|pro)|deepseek-[rv]\d|llama-\d|mistral-\d|qwen-\d)\b",
+        re.IGNORECASE,
+    )
+    for rel_dir in (".agent/01-core", ".agent/02-rules", ".agent/03-workflows", ".agent/05-references/books/constitutions"):
+        target_dir = root / rel_dir
+        if not target_dir.exists():
+            continue
+        for md_file in sorted(target_dir.rglob("*.md")):
+            text = md_file.read_text(encoding="utf-8", errors="ignore")
+            hits = sorted(set(m.group(0) for m in model_pattern.finditer(text)))
+            if hits:
+                issues.append({
+                    "check": "model_neutrality",
+                    "path": md_file.relative_to(root).as_posix(),
+                    "message": f"Hardcoded AI model name(s) found in normative rule: {', '.join(hits)}",
+                })
+
     status = "HEALTHY" if not issues else "ISSUES_FOUND"
     return {
         "status": status,

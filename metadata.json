@@ -1,0 +1,5 @@
+{
+  "name": "AOS Control Center",
+  "description": "Interactive web workbench for AOS v9.0.0 Agent Operating System — live Execution Gate, Context Hydrator, Governance & Mutation verification, 114-lesson Knowledge Explorer, and MCP inspector.",
+  "requestFramePermissions": []
+}

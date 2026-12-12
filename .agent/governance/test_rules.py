@@ -251,8 +251,8 @@ def test_gov_t36_public_contract_sync():
         "mcp_server.py",
         "Task Contract",
         "Evidence History",
-        "56 governance checks",
-        "40/40 mutation",
+        "58 governance checks",
+        "42/42 mutation",
     ]
     forbidden = [
         "Nothing is optional",

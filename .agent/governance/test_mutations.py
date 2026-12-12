@@ -933,6 +933,36 @@ def mut_t55_unwire_refactoring_constitution():
     return run_mutation("T55-UNWIRE-REFACTORING-CONSTITUTION", setup, test_gov_t55_golden_routing_evals_15_scenarios)
 
 
+def mut_t57_unwire_multi_role_delivery():
+    """Mutate: remove multi-role-delivery.md from context-map.json and verify GOV-T57 catches it."""
+    from test_v9_harness import test_gov_t57_methodology_and_role_separation_wired
+    path = Path(".agent/01-core/context-map.json")
+
+    def setup():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        resources = data["capabilities"]["agent-reasoning"]["resources"]
+        data["capabilities"]["agent-reasoning"]["resources"] = [
+            r for r in resources if r.get("path") != ".agent/03-workflows/multi-role-delivery.md"
+        ]
+        backup = _backup_and_write(path, json.dumps(data, indent=2) + "\n")
+        return [(path, backup)]
+
+    return run_mutation("T57-UNWIRE-MULTI-ROLE-DELIVERY", setup, test_gov_t57_methodology_and_role_separation_wired)
+
+
+def mut_t58_hardcode_model_name_in_rules():
+    """Mutate: inject a hardcoded AI model name into collaboration-rules.md and verify GOV-T58 catches it."""
+    from test_v9_harness import test_gov_t58_normative_rules_model_neutral
+    path = Path(".agent/01-core/collaboration-rules.md")
+
+    def setup():
+        original = path.read_text(encoding="utf-8")
+        backup = _backup_and_write(path, original + "\nUse gpt-4o or claude-3.5-sonnet for reviews.\n")
+        return [(path, backup)]
+
+    return run_mutation("T58-HARDCODE-MODEL-NAME", setup, test_gov_t58_normative_rules_model_neutral)
+
+
 if __name__ == "__main__":
     print("🧬 [AOS v9.0.0] Running Mutation Tests...")
     print("=" * 60)
@@ -980,6 +1010,8 @@ if __name__ == "__main__":
         mut_t51_drift_windsurfrules_to_v7,
         mut_t52_break_mcp_tools_list,
         mut_t55_unwire_refactoring_constitution,
+        mut_t57_unwire_multi_role_delivery,
+        mut_t58_hardcode_model_name_in_rules,
     ]
 
     from test_rules import _is_aos_source_repo

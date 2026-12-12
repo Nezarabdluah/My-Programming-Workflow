@@ -12,7 +12,7 @@ requires: []
 > Resolution is **lazy** — load a resource only at the moment its capability becomes active.
 > Direction is **one-way** — consumers know their dependencies; resources never know their consumers (REF-ARCH-DEP applied to the knowledge system itself).
 
-## Resolution procedure (ADR-007 / ADR-008 / ADR-017)
+## Resolution procedure (ADR-007 / ADR-008 / ADR-017 / ADR-018)
 
 The executable source of truth is `01-core/context-map.json`; this Markdown file documents the capability model for humans. The broker (`context_broker.py --hydrate`) combines explicit Task Contract capabilities with generic risk-derived capabilities from the Context Map and project-specific affected-area rules from `profiles/project.json`, enforcing a hard line budget.
 
@@ -48,7 +48,7 @@ Manual fallback only when the executable broker is unavailable:
 | Production readiness | `03-workflows/production-readiness.md` | — | `devops-sre-constitution.md` + `resilience-constitution.md` | devops: `[OPS-PRR]`, `[OPS-SLO]`, `[OPS-SCORECARD]` |
 | Deployment / rollback | `03-workflows/master-pipeline/stage-7-deployment.md` | — | `devops-sre-constitution.md` | devops: `[OPS-ROLLBACK]`, `[OPS-DORA]` |
 | Post-launch metrics | `stage-8-post-launch.md` | — | `perf-constitution.md` | devops: `[OPS-DORA]` |
-| Agent reasoning / red-team / subagent safety | — | — | `agent-reasoning-constitution.md` | books: Pragmatic + Prompt/Red-Team |
+| Agent reasoning / multi-role delivery / independent audit / subagent safety | `03-workflows/multi-role-delivery.md` + `01-core/collaboration-rules.md` | — | `agent-reasoning-constitution.md` | books: Pragmatic + Prompt/Red-Team |
 | QA automation | `03-workflows/qa-strategy.md` | — | `testing-qa-constitution.md` | qa: `[QA-DETECTIVE]`, `[QA-E2E-SMOKE]` |
 
 > **Constitution path prefix**: `05-references/books/constitutions/` (10 constitutions covering 114/114 lessons via `books/knowledge-traceability.json`)

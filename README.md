@@ -8,11 +8,11 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-9.0.0-blue" alt="version">
-  <img src="https://img.shields.io/badge/governance-56%20checks-brightgreen" alt="governance">
-  <img src="https://img.shields.io/badge/mutations-40%2F40%20detected-brightgreen" alt="mutations">
+  <img src="https://img.shields.io/badge/governance-58%20checks-brightgreen" alt="governance">
+  <img src="https://img.shields.io/badge/mutations-42%2F42%20detected-brightgreen" alt="mutations">
   <img src="https://img.shields.io/badge/boot-%E2%89%A4150%20lines-success" alt="boot budget">
   <img src="https://img.shields.io/badge/constitutions-10%20%28114%2F114%20lessons%29-purple" alt="constitutions">
-  <img src="https://img.shields.io/badge/evals-15%20golden%20scenarios-teal" alt="golden evals">
+  <img src="https://img.shields.io/badge/evals-16%20golden%20scenarios-teal" alt="golden evals">
   <img src="https://img.shields.io/badge/MCP-zero--dep%20stdio-orange" alt="mcp">
 </p>
 
@@ -69,7 +69,7 @@ AOS turns an AI coding agent from “a model that edits files” into a governed
 | 🤖 **Autonomous Execution** | `AUTO_EXECUTE`, `HUMAN_APPROVED`, `HUMAN_REQUIRED` modes + unified `aos.py` CLI & MCP | Execution Gate + `aos.py` + `mcp_server.py` |
 | 🎯 **Context Control** | Context Broker & Hydrator extracts exact anchors under hard line budgets | `context_broker.py`, `context-map.json` |
 | 🧾 **Executable Evidence** | Diff Gate (`diff_gate.py`), runtime hooks, named checks, SHA-256 Evidence History | `diff_gate.py`, `evidence_recorder.py`, `.agent/hooks/` |
-| 🛡️ **Governance** | 56 governance checks (incl. 15 Golden Routing Evals) + 40/40 mutation tests | `.agent/governance/` |
+| 🛡️ **Governance** | 58 governance checks (incl. 16 Golden Routing Evals & model neutrality) + 42/42 mutation tests | `.agent/governance/` |
 | 📚 **Engineering Knowledge** | 16 distilled books (114/114 lessons traced 1:1), 10 stack-agnostic constitutions, REF/OPS/QA catalogs | `.agent/05-references/`, `.agent/06-templates/` |
 
 > **Important:** this README is the complete user-facing overview. It is **not** a second runtime authority. Executable truth remains in `boot-manifest.md`, Task Contract, Execution Gate, Context Map, Profiles, and Project Profile.
@@ -288,7 +288,7 @@ Pipeline depth is proportional to task risk. AOS does not force every task throu
        │                      │                      │
        ▼                      ▼                      ▼
  🟦 ENGINEERING          🔐 SECURITY            🧪 QUALITY
- Architecture            OWASP 2025 + Agentic    15 Golden Evals
+ Architecture            OWASP 2025 + Agentic    16 Golden Evals
  DDD / Clean Arch        Pre-Tool Hooks          Unit / Integration
  Refactoring / Legacy    Diff Gate + ASI06       E2E / QA Detective
  DB / API / Perf         Secrets & Deps          Mobile QA
@@ -351,7 +351,7 @@ python .agent/aos.py archive           # Archive current Evidence Bundle with SH
 python .agent/aos.py sync --check      # Verify all 8 AI tool adapters & Claude hooks (zero drift)
 python .agent/aos.py doctor            # Run self-diagnostics (drift, wiring, Init Fossilization)
 python .agent/aos.py map --write       # Refresh auto-indexed codebase map
-python .agent/aos.py verify            # Run all 56 governance checks, 40 mutations & 15 evals
+python .agent/aos.py verify            # Run all 58 governance checks, 42 mutations & 16 evals
 python .agent/aos.py mcp               # Start local zero-dependency stdio MCP server
 ```
 
@@ -579,10 +579,11 @@ python .agent/aos.py verify
 
 Current v9.0.0 baseline:
 
-- **56 governance checks** (including **15 Golden Routing Eval scenarios**)
-- **40/40 mutation violations detected**
+- **58 governance checks** (including **16 Golden Routing Eval scenarios**, methodology hydration non-starvation & model-neutrality enforcement)
+- **42/42 mutation violations detected**
 - **Boot Context hard gate: ≤150 lines**
 - **114/114 book lessons** verified 1:1 against 10 wired constitutions
+- **Model-neutral 5-Role delivery workflow** (`collaboration-rules.md`, `multi-role-delivery.md`) with Author ≠ Reviewer independent audit & Doctor Check #6
 - **Diff Gate & Pre-Tool Hooks** verified (scope drift, OWASP ASI06, secret leaks, destructive commands)
 - **8 managed AI tool adapters** verified synced with zero drift (`aos.py sync --check`)
 - **Zero-dependency MCP server** protocol verified (`initialize`, `tools/list`, `tools/call`)
@@ -669,6 +670,7 @@ Current v9 direction:
 - ADR-015 — one-command collision-safe bootstrap
 - ADR-016 — thin remote launchers for zero-setup onboarding
 - ADR-017 — v9.0 Harness: 114-lesson 1:1 distillation, Context Hydration, Diff Gate, runtime hooks & zero-dep MCP
+- ADR-018 — Universal Engineering Methodology: Six Pillars, model-neutral 5-role separation (Author ≠ Reviewer), priority-2 hydration non-starvation & optional UI annex
 
 ---
 
@@ -696,5 +698,5 @@ MIT License — see [LICENSE](LICENSE).
 
 <p align="center">
   <strong>AOS v9.0.0</strong><br>
-  114-Lesson Constitutions · Budgeted Hydration · Diff Gate & Hooks · Zero-Dep MCP · 56 Checks & 40/40 Mutations
+  114-Lesson Constitutions · Budgeted Hydration · Diff Gate & Hooks · Zero-Dep MCP · 58 Checks & 42/42 Mutations
 </p>
